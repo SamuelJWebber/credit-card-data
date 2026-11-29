@@ -107,6 +107,31 @@ def test_a_weekly_run_checks_every_golden_against_its_document():
     assert opener["run"].count("@${OWNER}") == 1 and "first.md" in opener["run"]
 
 
+def test_each_g19_release_is_checked_on_the_runner():
+    """WO-CREDIT-CARD-DATA-3: no workflow ran verify_g19.py's default mode, so a release that moved a live golden was
+    noticed only when someone remembered to run it by hand."""
+    doc = yaml.safe_load((WORKFLOW.parent / "g19.yml").read_text(encoding="utf-8"))
+    # the fifth business day falls on the 3rd to the 12th; no weekday field, because cron ORs the two day fields
+    cron = doc[True]["schedule"][0]["cron"]
+    assert cron.split()[2:] == ["3-12", "*", "*"] and "workflow_dispatch" in doc[True]
+    assert doc["permissions"] == {"contents": "read", "issues": "write"}  # it never writes to the repository
+    assert doc["concurrency"]["group"] == "g19"
+    steps = {s.get("name", s.get("uses", "")): s for s in doc["jobs"]["g19"]["steps"]}
+    check = steps["Every G.19 golden against the current release"]
+    assert "checks/verify_g19.py --rebase" in check["run"] and "--provenance" not in check["run"]
+    assert "exit $status" in check["run"] and check["env"]["CARDDASH_CONTACT"] == "${{ secrets.CARDDASH_CONTACT }}"
+    opener, closer = steps["Open or update the g19-revision issue"], steps["Close the g19-revision issue"]
+    manual = "(github.event_name != 'workflow_dispatch' || inputs.open_issue)"
+    assert opener["if"] == f"failure() && steps.install.outcome == 'success' && {manual}"
+    assert closer["if"] == f"success() && {manual}"
+    assert doc[True]["workflow_dispatch"]["inputs"]["open_issue"]["default"] is True
+    assert opener["continue-on-error"] is True and closer["continue-on-error"] is True
+    assert "gh issue create" in opener["run"] and "gh issue edit" in opener["run"] and "gh issue close" in closer["run"]
+    assert "Re-based entries" in opener["run"]  # the candidates go into the issue, fenced
+    assert opener["run"].count("@${OWNER}") == 1 and "first.md" in opener["run"]
+    assert "git push" not in (WORKFLOW.parent / "g19.yml").read_text(encoding="utf-8")
+
+
 def test_each_bot_commit_names_the_run_that_made_it(tmp_path, monkeypatch):
     """REVIEW.md R2-1: checks/verify_releases.py matched runs to commits by time and credited a run with the next run's
     commit. The commit now carries the run in trailers. This makes a commit the way the workflow does, in a scratch

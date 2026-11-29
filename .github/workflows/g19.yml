@@ -1,0 +1,107 @@
+name: g19
+
+# After each G.19 release: every G.19 golden against the Fed's CURRENT release page (checks/verify_g19.py --rebase,
+# one GET of that page with the pipeline's own User-Agent). A live golden the release no longer matches, a missing
+# row or column, or a page that is not a release keeps one issue open, with the re-based candidates fenced, until a
+# run passes. A fixture-only entry the release revised prints REVISED and is not a failure. It writes nothing to the
+# repository: a person reads each number on the dated page and re-bases checks/golden.yaml by hand.
+
+on:
+  schedule:
+    # G.19 comes out about 20:00 UTC on the fifth business day, which falls between the 3rd and the 12th. No weekday
+    # field: cron ORs the day-of-month and day-of-week fields, so adding one would run it every week too.
+    - cron: "23 21 3-12 * *"
+  workflow_dispatch:
+    inputs:
+      open_issue:
+        description: "Open or close the g19-revision issue (off: just run the check, for trying the workflow out)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: g19
+  cancel-in-progress: false
+
+jobs:
+  g19:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to commits, like the refresh workflow (REVIEW.md R1-16).
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        with:
+          enable-cache: true
+
+      - name: Install
+        id: install
+        run: uv sync --frozen
+
+      - name: Every G.19 golden against the current release
+        env:
+          # The pipeline's own User-Agent, 'carddash/<version> <contact>'.
+          CARDDASH_CONTACT: ${{ secrets.CARDDASH_CONTACT }}
+        run: |
+          status=0
+          uv run python checks/verify_g19.py --rebase > "$RUNNER_TEMP/g19.txt" 2>&1 || status=1
+          cat "$RUNNER_TEMP/g19.txt"
+          exit $status
+
+      # A scheduled run has no inputs, and GitHub compares null and false as equal numbers (0), so the event is
+      # tested first: `inputs.open_issue != false` would have skipped these steps on every scheduled run.
+      - name: Open or update the g19-revision issue
+        if: failure() && steps.install.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.open_issue)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=g19-revision
+          {
+            echo "The newest G.19 release no longer matches a live golden, is missing a row or column the goldens"
+            echo "need, or did not load as a release. A moved live golden leaves fred amber on the nightly until it"
+            echo "is re-based. Read each number on the dated release page before pasting a candidate into"
+            echo "checks/golden.yaml; an entry inside its revision window (golden.MIN_LIVE_AGE_MONTHS) becomes"
+            echo "fixture-only instead. This issue is rewritten by each failing run and closed by the first that passes."
+            echo
+            echo "Run: ${RUN_URL}"
+            echo
+            echo '```'
+            grep -E "^(FAIL|ERROR|MISSING)|checked \(" "$RUNNER_TEMP/g19.txt" | head -60 || true
+            echo '```'
+            if grep -q "^# Re-based entries" "$RUNNER_TEMP/g19.txt"; then
+              echo
+              echo "Candidates printed by \`verify_g19.py --rebase\`:"
+              echo
+              echo '```yaml'
+              sed -n '/^# Re-based entries/,$p' "$RUNNER_TEMP/g19.txt" | head -200
+              echo '```'
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          num=$(gh issue list --label "$label" --state open --limit 1 --json number --jq '.[0].number // empty' || true)
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh label create "$label" --color FBCA04 --description "A G.19 release no longer matches a live golden" --force
+            { echo "@${OWNER}"; echo; cat "$RUNNER_TEMP/body.md"; } > "$RUNNER_TEMP/first.md"
+            gh issue create --title "A G.19 release no longer matches a live golden" --label "$label" --body-file "$RUNNER_TEMP/first.md"
+          fi
+
+      - name: Close the g19-revision issue
+        if: success() && (github.event_name != 'workflow_dispatch' || inputs.open_issue)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          num=$(gh issue list --label g19-revision --state open --limit 1 --json number --jq '.[0].number // empty' || true)
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "Every live G.19 golden matches the current release again: ${RUN_URL}"
+          fi

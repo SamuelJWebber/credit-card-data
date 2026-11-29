@@ -3,6 +3,11 @@
 One bounded task per session. Each has a pass condition written before work starts.
 Status: `todo` | `doing` | `done YYYY-MM-DD` | `blocked (why)`.
 
+## G.19 release check on GitHub's runner, fixture-only entries graded REVISED (WO-CREDIT-CARD-DATA-3, 2026-11-29)
+
+- **Pass condition:** REVISED for a moved fixture-only G.19 entry, exit 0; g19.yml green on a manual run; pytest green.
+- Status: `doing` (the merge to main and the manual run wait on the owner's yes)
+
 ## Land PRs #4 and #5 and see BEA back to ok (WO-CREDIT-CARD-DATA-1, 2026-11-29)
 
 - **Pass condition:** the main + #4 + #5 tree passes 501 tests; `carddash check` gives 45 passed, 0 failed; the BEA

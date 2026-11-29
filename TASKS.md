@@ -15,6 +15,10 @@ Status: `todo` | `doing` | `done YYYY-MM-DD` | `blocked (why)`.
   all 14 sources `ok` in data/health.json; no `source-attention` issue is open; HANDOFF.md rewritten under 150 lines.
 - Status: `doing`
 
+## BEA live validation after the October 2026 release
+
+- **Done 2026-11-28.** January DPI grew $217.808bn in both vintages, matching the November 25 workbook ($217.8bn). April is fixture-only. The October refresh regression reproduces all 33 revisions, all 45 live checks pass on the November 28 facts, and a BEA-only refresh on a local copy reports `ok`.
+
 ## Handoff 2026-09-12 (tasks 45, 47 and 46: four issuers, and holes drawn as holes)
 
 Three tasks landed, each committed separately and pushed: 45 (Synchrony and Bread join issuer_8k), 47 (a missing
@@ -709,6 +713,10 @@ is still a scope call for the user.
 ## v2
 - Issuer 8-K monthly credit metrics (COF, SYF, BFC, AXP). 10-Q economics via SEC XBRL with a per-issuer tag map.
 - Post-drafting routine after each refresh (human posts).
+
+## Thesis watch with missing observations
+
+- **Done 2026-11-28.** Verified the HTML and text export on missing readings, mixed passes and gaps, a known break with other readings absent, and all three observed passes. November 28 still reports holds on both outputs.
 
 ## Open items and known gaps
 - Repo transfer User5017 -> SamuelJWebber: **done 2026-11-09** (references, remote, Pages and redirects; see CLAUDE.md, "GitHub account").

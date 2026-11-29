@@ -1,43 +1,72 @@
 # carddash handoff
 
-Rewritten **2026-11-23**. Read `CLAUDE.md` first for the rules, then this for what is true now.
-**Rewrite this file at the end of every session, never append.** Under 150 lines.
+Rewritten **2026-11-29** (Claude Code, WO-CREDIT-CARD-DATA-1). Read `CLAUDE.md` first for the rules, then this for
+what is true now. **Rewrite this file at the end of every session, never append.** Under 150 lines.
 
 ## State
 
 - The repo is `SamuelJWebber/credit-card-data` (public) and the site https://samueljwebber.github.io/credit-card-data/.
-- **The nightly refresh has been green every night from 2026-11-11 to 2026-11-23** (all 14 sources `ok`).
-- **All non-thesis Fable review findings (`REVIEW.md`) are now fixed on `main`:**
-  - `credit-B-1` (with `credit-A-12`) & `credit-A-3` (`autoescape=True`) — 2026-11-21.
-  - `credit-B-3` (`" in dollars"` on dollar-level record flags), `credit-A-4` (six charge-off peaks since 1985), `credit-A-5` (FR 2835 vs FR 2835a), `credit-B-2` (NY Fed Aug 2026 charged-off caveat on all four stock delinquency views + state map), `credit-A-6` (SA vs NSA cross-source disclosures across all mixed charts including `effective_rate` and `card_volume_vs_retail`), `credit-B-9` (`VIEW_NOTES` covering every non-`facts` `(view, field)` including `v_offered_vs_paid.top25_spread_pct_pts`).
-  - `credit-A-2` (`TCCP_TOP25` matched statutory offered APR panel + `_tccp_respondent_note` >20% swing flag), `credit-A-7` (`max_age_days=85` on Census, expected lag 48d), `credit-A-9 (#1–#8)`, `credit-A-10`, `credit-A-11`, `credit-A-13` (root MIT `LICENSE` + `LICENSE-uPlot`), `credit-B-4`, `credit-B-8`, `credit-B-11`, and fail-closed hardening of `checks/verify_g19.py` & `checks/verify_releases.py`.
-  - Rejected by owner (2026-11-22): `credit-A-1` (no history rewrite).
-  - Untouched dated artifacts: thesis notes (`credit-B-5`, `credit-B-6`, `credit-B-7`).
+- **All 14 sources are `ok` again.** BEA was `golden_mismatch` (amber) from the 2026-11-26 04:07Z run (`6160e89`)
+  through the 11-29 03:01Z run (`1c93497`). The live golden `bea_dpi_change_2026_04` expected +12.7; BEA's
+  2026-11-25 release revised April's DPI change to -1.156 when it took in the Q2 wage census.
+- **PR #4 and PR #5 (ChatGPT Codex, 11-28) were merged on 2026-11-29 with the owner's yes in session:**
+  - #4 (`9cc43bf`): April is now fixture-only, and the live BEA golden is `bea_dpi_change_2026_01` = 217.8 (the October
+    Historical Comparisons workbook, `pi1026-hist.xlsx`). `MIN_LIVE_AGE_MONTHS[("bea","M")]` went from 4 to 7. Its
+    push run 46320428484 (`af3f8cd`, 22:59Z) recorded all 14 sources `ok`.
+  - #5 (`a8a2a64`): the page and `docs/latest.txt` share one thesis verdict. A missing reading gives
+    "insufficient data" (amber), never "Holds". All three readings exist today, so the page still says Holds.
+- Before the merges, the merged tree passed 501 tests, `carddash check` gave 45 passed and 0 failed, and both replays
+  (`checks/replays/bea_2026_11_25/replay.py`, `checks/replays/thesis_2026_11_28/replay.py`) exited 0.
+- **FDIC 2026 Q3** (`2026-09-30`) loaded on 2026-11-25 (`362f444`).
+- **The laptop branch `wip/paused-2026-11-10` is already on main.** Its 16 commits were rebased onto main on 11-21 as
+  `cb42b47` to `0580507`, including the fail-closed `verify_g19.py` (`e307c1e`) and the no-run watchdog `watch.yml`
+  (`f6c6f42`). Once the laptop is back, `git range-diff` it against main and delete it. Nothing waits on it.
+- Review findings (`REVIEW.md`): every non-thesis finding is fixed on main. The owner rejected `credit-A-1` on
+  2026-11-22 (no history rewrite). The thesis notes (`credit-B-5`, `B-6`, `B-7`) are dated analysis and stay as written.
 
-## Audit of November 2026 releases
+## Not yet seen
 
-1. **NY Fed HHDC 2026 Q3 (`2026-09-30`):** loaded cleanly on `2026-11-11` (`03998a9`, +68 rows, 0 revisions, all goldens green).
-2. **Census Monthly Retail Trade (`2026-09-30`):** tripped 76-day limit on `11-16`/`11-17` (now fixed by `max_age_days=85`), loaded cleanly on `2026-11-18` (`d3ed125`, +12 rows, 22 revisions) and recovered to `ok`.
-3. **FDIC 2026 Q3 (`2026-09-30`):** still at `2026-06-30` as of `2026-11-22` (within normal 50–58d lag window around `2026-11-19`).
+- **The first SCHEDULED run after the merges** (cron 22:00 UTC; GitHub starts it late, usually 01:00-04:00 UTC).
+  `git fetch origin main && git show origin/main:data/health.json` should show all 14 sources `ok`. Push runs do
+  not count toward the two-green-runs measure. If BEA had stayed amber past 2026-12-03 04:07Z, the nightly would
+  have opened a `source-attention` issue (`src/carddash/alerts.py`). Check on 12-04 that none is open.
 
-## Verified, and how
+## The G.19 routine (next release about Mon 2026-12-07, October data; the page says "around 2026-12-08")
 
-- Full offline `pytest` suite passes after merging PR #2 and PR #3 cleanly (`test_render.py`, `test_tccp.py`, `test_verify_g19.py`, `test_verify_releases.py`, `test_bea.py`, `test_secrets.py`, `test_docs.py`).
-- Zero local `data/` or `docs/` churn committed; GitHub Actions rebuilds rendered outputs on push.
+1. Start only once the release has loaded: the newest `revolving_credit_sa,ALL_HOLDERS` row in `data/facts.csv` must
+   read 2026-10-31 (it reads 2026-09-30 today).
+2. `uv run python checks/verify_g19.py`: every G.19 golden against the Fed's current page. Expect about 12 checked,
+   with May 2026 aged off.
+3. `uv run python checks/verify_g19.py --provenance`: every G.19 golden against the dated page it cites (13 PASS).
+4. For a FAIL on a live entry, `uv run python checks/verify_g19.py --rebase` prints a re-based candidate. It writes
+   nothing. Read the number on the dated release page before pasting. There is no dry-run flag, and `--rebase`
+   cannot be combined with `--provenance` (both exit 2).
+- On main today, the default mode still prints FAIL for a revised fixture-only entry (`g19_revolving_sa_2026_05`,
+  `_2026_06`, `g19_revolving_depository_2026_06`) and exits 1. That is an expected revision, not a broken golden.
+  `carddash check --all` calls it REVISED. Branch `claude/work-orders-2026-11-29` fixes this (below).
+
+## On the branch, waiting for the owner (WO-CREDIT-CARD-DATA-3)
+
+`claude/work-orders-2026-11-29` holds: `verify_g19.py` grading a moved fixture-only entry as REVISED (exit 0, no
+candidate, still counted as compared); `.github/workflows/g19.yml` (21:23 UTC on the 3rd to the 12th, `--rebase`
+against the current page, one `g19-revision` issue while a live golden fails, writes nothing to the repo); tests for
+both; AGENTS.md and CLAUDE.md updated for four workflows. It needs the owner's yes before it goes to main, then a
+manual run with `open_issue=false`.
 
 ## Next, in order
 
-1. **FDIC 2026 Q3 and BEA October PIO (due ~2026-11-25):** confirm both load cleanly on the nightly refresh.
-2. **Early December G.19 release:** run `python checks/verify_g19.py`; inspect diffs with `--provenance --dry-run` before approving `--rebase`.
-3. Optional: author a new dated thesis note superseding the 2026-09-11 note (`credit-B-5`, `B-6`, `B-7`).
-
-## Needs the user
-
-- `credit-A-1`: **decided 2026-11-22, no history rewrite** (commits since `2026-09-14` carry noreply; optional GitHub Settings -> Emails -> "Keep my email addresses private").
+1. Grade the first scheduled run after the merges (above).
+2. WO-CREDIT-CARD-DATA-3: merge the branch with the owner's yes, then a manual g19.yml run.
+3. WO-CREDIT-CARD-DATA-2: the G.19 routine above, after the December release.
+4. Optional: a new dated thesis note superseding the 2026-09-11 note. That is the owner's call, not before Dec 14.
 
 ## Traps that have already cost time
 
-- **`checks/verify_releases.py` reads the LOCAL clone.** `git fetch` first.
-- **Do not push while a run is in flight** (`gh run list -R SamuelJWebber/credit-card-data --limit 3`).
+- **`checks/verify_releases.py` runs `git fetch origin main` itself** (unless `--no-fetch`), then reads the local
+  `origin/main`. It needs `gh` with Actions read.
+- **Do not push while a refresh run is in flight.** Check the newest runs of `refresh.yml` first. A push to main that
+  touches only `*.md`, `data/` or `docs/` starts no run; anything else does.
+- Amber ends "success" in the Actions UI. Read `data/health.json`, not the green tick.
 - Do not commit local `data/` CRLF churn or `docs/` PNGs on Windows; leave both directories to the Actions runner.
 - Push as SamuelJWebber with `GH_TOKEN=$(gh auth token --user SamuelJWebber)` per command. Never `gh auth switch`.
+- Never create anything under `User5017` (it would break the old redirects).

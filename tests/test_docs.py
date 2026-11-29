@@ -18,11 +18,12 @@ STALE = {
     "overlap for February and March": "the page's two Amex lines do not overlap",
     "the two overlapping months": "the page's two Amex lines do not overlap",
     "fetched in full every run": "BEA, NCUA and the 8-K filings are not",
+    "--provenance --dry-run": "verify_g19.py has no --dry-run; --rebase only prints",
 }
 
 
 def _files():
-    yield from (REPO / name for name in ("CLAUDE.md", "AGENTS.md", "README.md"))
+    yield from (REPO / name for name in ("CLAUDE.md", "AGENTS.md", "README.md", "HANDOFF.md"))
     yield from (REPO / ".github" / "workflows").glob("*.yml")
     yield from (REPO / "src" / "carddash").rglob("*.py")
     yield from (REPO / "src" / "carddash" / "templates").glob("*.j2")

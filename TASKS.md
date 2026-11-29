@@ -3,6 +3,13 @@
 One bounded task per session. Each has a pass condition written before work starts.
 Status: `todo` | `doing` | `done YYYY-MM-DD` | `blocked (why)`.
 
+## Land PRs #4 and #5 and see BEA back to ok (WO-CREDIT-CARD-DATA-1, 2026-11-29)
+
+- **Pass condition:** the main + #4 + #5 tree passes 501 tests; `carddash check` gives 45 passed, 0 failed; the BEA
+  replay exits 0; GitHub shows #4 and #5 merged with the owner's yes; the first scheduled refresh after the merge has
+  all 14 sources `ok` in data/health.json; no `source-attention` issue is open; HANDOFF.md rewritten under 150 lines.
+- Status: `doing`
+
 ## Handoff 2026-09-12 (tasks 45, 47 and 46: four issuers, and holes drawn as holes)
 
 Three tasks landed, each committed separately and pushed: 45 (Synchrony and Bread join issuer_8k), 47 (a missing

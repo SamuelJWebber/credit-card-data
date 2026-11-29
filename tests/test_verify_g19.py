@@ -78,7 +78,7 @@ def test_provenance_reads_each_entry_off_the_page_it_cites(vg, monkeypatch, tmp_
 
 
 def test_rebase_prints_the_entry_with_the_current_value_and_its_dated_page(vg, monkeypatch, tmp_path, capsys):
-    stale = {**ENTRY, "expected": 1344.3, "origin": "Fed G.19 release of 2026-08-07, Revolving, SA, 'May 2026' column",
+    stale = {**ENTRY, "check_live": True, "expected": 1344.3, "origin": "Fed G.19 release of 2026-08-07, Revolving, SA, 'May 2026' column",
              "origin_url": "https://www.federalreserve.gov/releases/g19/20260807/default.htm"}
     code, _ = _run(vg, monkeypatch, tmp_path, [stale], "--rebase")
     out = capsys.readouterr().out
@@ -91,6 +91,43 @@ def test_rebase_prints_the_entry_with_the_current_value_and_its_dated_page(vg, m
     # nothing to re-base when everything matches
     code, _ = _run(vg, monkeypatch, tmp_path, [ENTRY], "--rebase")
     assert code == 0 and "Re-based entries" not in capsys.readouterr().out
+
+
+def test_a_fixture_only_entry_the_release_revised_is_revised_not_a_failure(vg, monkeypatch, tmp_path, capsys):
+    """The nightly run and `carddash check` grade a moved check_live: false entry as REVISED. So does this, in the
+    default and --rebase modes, so a routine G.19 revision of a fixture-only month does not open an issue."""
+    moved = {**ENTRY, "expected": 1344.3}  # what the 2026-08-07 release printed for May; the page now says 1347.7
+    for mode in ([], ["--rebase"]):
+        code, _ = _run(vg, monkeypatch, tmp_path, [moved], *mode)
+        out = capsys.readouterr().out
+        assert code == 0, out
+        assert "REVISED g19_revolving_sa_2026_05: page 1347.7 vs golden 1344.3 (column May 2026, current)" in out
+        assert "1 checked (0 PASS, 0 FAIL, 1 REVISED), 0 aged off the page, 0 missing" in out
+        assert "FAIL" not in out.replace("0 FAIL", "") and "Re-based entries" not in out
+    # the same entry, live: a FAIL with exactly one candidate
+    code, _ = _run(vg, monkeypatch, tmp_path, [{**moved, "check_live": True}], "--rebase")
+    out = capsys.readouterr().out
+    assert code == 1 and "FAIL g19_revolving_sa_2026_05: page 1347.7 vs golden 1344.3" in out
+    assert "1 checked (0 PASS, 1 FAIL, 0 REVISED)" in out
+    (candidate,) = yaml.safe_load(out.split("# inside the revision window")[1].split("\n", 1)[1])
+    assert candidate["expected"] == 1347.7
+
+
+def test_a_revised_entry_still_counts_against_the_aged_off_guard(vg, monkeypatch, tmp_path, capsys):
+    """REVISED counts as compared: one REVISED and one SKIP is one checked, one aged off, which is not too many."""
+    moved = {**ENTRY, "expected": 1344.3}
+    older = {**ENTRY, "id": "g19_revolving_sa_2026_02", "period_end": "2026-02-28", "expected": 1320.0}
+    code, _ = _run(vg, monkeypatch, tmp_path, [moved, older])
+    out = capsys.readouterr().out
+    assert code == 0 and "1 checked (0 PASS, 0 FAIL, 1 REVISED), 1 aged off the page, 0 missing" in out
+
+
+def test_under_provenance_a_fixture_only_entry_its_page_does_not_state_is_still_a_fail(vg, monkeypatch, tmp_path, capsys):
+    wrong = {**ENTRY, "expected": 1344.3}  # check_live: false, and its cited 2026-09-08 page prints 1347.7
+    code, _ = _run(vg, monkeypatch, tmp_path, [wrong], "--provenance")
+    out = capsys.readouterr().out
+    assert code == 1 and "FAIL g19_revolving_sa_2026_05: page 1347.7 vs golden 1344.3" in out
+    assert "REVISED" not in out and "1 checked (0 PASS, 1 FAIL), 0 aged off the page, 0 missing" in out
 
 
 DENIED = "<html><head><title>Access Denied</title></head><body><h1>Access Denied</h1></body></html>"
@@ -118,7 +155,7 @@ def test_a_release_whose_tables_did_not_parse_checks_nothing_and_says_so(vg, mon
     code, _ = _run(vg, monkeypatch, tmp_path, [ENTRY], pages=_Pages(bare))
     out = capsys.readouterr().out
     assert code == 1 and "MISSING g19_revolving_sa_2026_05: no 'Revolving' row on the current page" in out
-    assert "0 checked (0 PASS, 0 FAIL), 0 aged off the page, 1 missing" in out
+    assert "0 checked (0 PASS, 0 FAIL, 0 REVISED), 0 aged off the page, 1 missing" in out
     assert "0 entries checked: nothing was compared" in out
 
 
@@ -129,7 +166,7 @@ def test_a_month_that_aged_off_the_page_is_skipped_and_a_column_that_vanished_is
     code, _ = _run(vg, monkeypatch, tmp_path, [ENTRY, older])
     out = capsys.readouterr().out
     assert code == 0 and "SKIP g19_revolving_sa_2026_02: Feb 2026 is older than the page's oldest month (May 2026)" in out
-    assert "1 checked (1 PASS, 0 FAIL), 1 aged off the page, 0 missing" in out
+    assert "1 checked (1 PASS, 0 FAIL, 0 REVISED), 1 aged off the page, 0 missing" in out
     no_july = PAGE.replace(">Jul<", ">Xyz<")  # the July column is gone though May and June are there
     july = {**ENTRY, "id": "g19_revolving_sa_2026_07", "period_end": "2026-07-31", "expected": 1352.6}
     code, _ = _run(vg, monkeypatch, tmp_path, [ENTRY, july], pages=_Pages(no_july))

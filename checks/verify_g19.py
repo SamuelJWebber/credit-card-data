@@ -4,6 +4,8 @@
     uv run python checks/verify_g19.py --provenance   # every G.19 entry against the dated release it cites
     uv run python checks/verify_g19.py --rebase       # as the default, and print a re-based entry for each FAIL
 
+After each release this runs on GitHub's runner too (.github/workflows/g19.yml), which opens an issue on a FAIL.
+
 Reads checks/golden.yaml, parses the HTML tables of the page, maps each golden period to a table column, and prints
 PASS/FAIL. Exit code 1 on any failure. --rebase writes nothing: it prints, for each entry the current release no
 longer matches, the same entry with the current value, the current release's date and its dated page, ready to
@@ -20,6 +22,12 @@ It fails closed (REVIEW.md R2-4). A page that does not answer 200, or carries no
 a release with nothing in it: that once turned an 'Access Denied' page into 13 SKIPs, "all checked entries match"
 and exit 0. The last line counts what was compared, and the exit code is 1 when nothing was, or when more entries
 were skipped than checked (the page's layout has probably changed).
+
+The default and --rebase modes grade an entry the way the nightly run and `carddash check` do. A fixture-only entry
+(check_live: false) that the current release has revised prints REVISED and is not a failure: it was never meant to
+hold, and tests/test_golden.py checks it against its fixture. It still counts as compared. Only a live entry that no
+longer matches is a FAIL and gets a --rebase candidate. --provenance has no REVISED: the dated page an entry cites
+must state its number, live or not.
 """
 
 from __future__ import annotations
@@ -223,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
             released[url] = when
         return pages[url]
 
-    bad = passed = aged = missing = 0
+    bad = passed = revised = aged = missing = 0
     try:
         for e in entries:
             if not isinstance(e, dict):
@@ -276,9 +284,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"MISSING {eid}: {where} on the current page")
                 continue
             ok = abs(got - expected) <= tolerance
+            where = url.split("/releases/g19/")[1].split("/")[0]
+            if not ok and not provenance and not bool(e.get("check_live", True)):
+                revised += 1  # fixture-only: revised since it was copied, as cmd_check in src/carddash/cli.py says
+                print(f"REVISED {eid}: page {got} vs golden {e['expected']} (column {col}, {where})")
+                continue
             bad += 0 if ok else 1
             passed += 1 if ok else 0
-            where = url.split("/releases/g19/")[1].split("/")[0]
             print(f"{'PASS' if ok else 'FAIL'} {eid}: page {got} vs golden {e['expected']} (column {col}, {where})")
             if rebase and not ok:
                 candidates.append(rebased_entry(e, got, col, released[url]))
@@ -286,8 +298,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR {exc}. Nothing after this was checked.")
         return 1
     what = "the release each entry cites" if provenance else "the current release page"
-    checked = passed + bad
-    print(f"{checked} checked ({passed} PASS, {bad} FAIL), {aged} aged off the page, {missing} missing")
+    checked = passed + bad + revised
+    counts = f"{passed} PASS, {bad} FAIL" + ("" if provenance else f", {revised} REVISED")
+    print(f"{checked} checked ({counts}), {aged} aged off the page, {missing} missing")
     if checked == 0:
         print("0 entries checked: nothing was compared, so nothing is known to match")
         return 1
@@ -297,7 +310,13 @@ def main(argv: list[str] | None = None) -> int:
     if not provenance and aged > checked:
         print(f"too many entries aged off the page ({aged} skipped vs {checked} checked): has its layout changed?")
         return 1
-    print(f"all checked entries match {what}" if not bad else f"{bad} mismatch(es)")
+    if bad:
+        print(f"{bad} mismatch(es)")
+    elif revised:
+        print(f"every live entry matches {what}; {revised} fixture-only entr{'y' if revised == 1 else 'ies'} revised"
+              " since first published (not counted as failures)")
+    else:
+        print(f"all checked entries match {what}")
     if candidates:
         print("\n# Re-based entries for checks/golden.yaml. Read each number on the page first; if a LIVE entry sits")
         print("# inside the revision window (golden.MIN_LIVE_AGE_MONTHS), make it fixture-only instead.")

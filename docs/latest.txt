@@ -1,10 +1,10 @@
-US credit card data, latest readings (2026-12-01)
+US credit card data, latest readings (2026-12-02)
 
 - Revolving consumer credit, all lenders (Fed G.19, SA): $1,368bn in Sep 2026, +4.2% on the year, highest on record in dollars (since Jan 1968)
 - Card balances on credit reports (NY Fed): $1,285bn in 2026 Q3, +4.2% on the year, highest on record in dollars (since 2003 Q1)
 - APR paid by revolvers at commercial banks (Fed G.19): 22.36% in 2026 Q3, -0.47 pp on the year, 2015-2019 average 14.93%
-- Card delinquency, 30+ days past due, commercial banks (Fed, SA): 2.85% in 2026 Q2, -0.19 pp on the year, 2015-2019 average 2.39%, lowest since 2023 Q2
-- Card charge-off rate, annualized, commercial banks (Fed, SA): 3.82% in 2026 Q2, -0.37 pp on the year, 2015-2019 average 3.40%
+- Card delinquency, 30+ days past due, commercial banks (Fed, SA): 2.83% in 2026 Q3, -0.15 pp on the year, 2015-2019 average 2.39%, lowest since 2023 Q2
+- Card charge-off rate, annualized, commercial banks (Fed, SA): 3.64% in 2026 Q3, -0.53 pp on the year, 2015-2019 average 3.40%, lowest since 2023 Q2
 - Card balances newly 90+ days late, annualized flow (NY Fed): 6.87% in 2026 Q3, -0.18 pp on the year, 2015-2019 average 4.36%
 - Accounts paying only the minimum, large banks (Philly Fed): 10.15% in 2026 Q2, -0.57 pp on the year, 2015-2019 average 9.58%
 - Card applications refused, of those who applied (NY Fed survey, about 270 applicants): 14.81% in Oct 2026, -6.40 pp on the year, 2015-2019 average 17.44%
@@ -19,7 +19,7 @@ US credit card data, latest readings (2026-12-01)
 
 Thesis of 2026-09-08 (holds): US card credit is re-segmenting, not cycling: the 2022-24 loss surge was a vintage event, and the repricing that came with it is structural.
 - [ok ] Flow into 90+ day delinquency stays below 7.5% -> 6.87% in 2026 Q3
-- [ok ] Card charge-off rate stays below 4.2% -> 3.82% in 2026 Q2
+- [ok ] Card charge-off rate stays below 4.2% -> 3.64% in 2026 Q3
 - [ok ] Card APR margin over prime stays above 14 points -> 15.61 pp in 2026 Q3
 
 Source: https://samueljwebber.github.io/credit-card-data/ (public data, checked against the releases)

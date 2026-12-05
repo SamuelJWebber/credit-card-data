@@ -2240,12 +2240,13 @@ bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,M,1096.9833,fred,2026-1
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,W,1100.8699,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-07,W,1099.2479,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-14,W,1099.8091,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-21,W,1100.5814,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-28,W,1099.1548,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-31,M,1099.842,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-04,W,1101.1828,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-11,W,1100.3133,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-18,W,1104.2802,fred,2026-11-28T03:52:10Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-21,W,1100.5804,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-28,W,1099.1529,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-31,M,1099.8411,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-04,W,1101.1808,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-11,W,1100.3103,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-18,W,1104.2772,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-25,W,1104.5497,fred,2026-12-05T03:33:23Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-03-26,W,16.23,fred,2026-09-08T07:30:11Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-04-02,W,16.23,fred,2026-09-08T07:30:11Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-04-09,W,16.23,fred,2026-09-08T07:30:11Z
@@ -102363,6 +102364,7 @@ unemployment_rate_sa,US_ECONOMY,aggregate,all,2026-07-31,M,4.1,fred,2026-09-08T0
 unemployment_rate_sa,US_ECONOMY,aggregate,all,2026-08-31,M,4.1,fred,2026-09-08T07:30:11Z
 unemployment_rate_sa,US_ECONOMY,aggregate,all,2026-09-30,M,4.2,fred,2026-10-03T01:04:46Z
 unemployment_rate_sa,US_ECONOMY,aggregate,all,2026-10-31,M,4.1,fred,2026-11-07T01:46:49Z
+unemployment_rate_sa,US_ECONOMY,aggregate,all,2026-11-30,M,4,fred,2026-12-05T03:33:23Z
 y14_card_accounts,Y14_CARD_FILERS,aggregate,all,2012-09-30,Q,517.47,phillyfed,2026-11-09T19:26:12Z
 y14_card_accounts,Y14_CARD_FILERS,aggregate,all,2012-12-31,Q,515.58,phillyfed,2026-11-09T19:26:12Z
 y14_card_accounts,Y14_CARD_FILERS,aggregate,all,2013-03-31,Q,513.17,phillyfed,2026-11-09T19:26:12Z

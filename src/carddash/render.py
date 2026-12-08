@@ -355,7 +355,9 @@ HOLDER_NOTE = (
     "hump and are never compared with the seasonally adjusted total above."
 )
 SLOOS_NOTE = (
-    "Senior Loan Officer Opinion Survey, about 45 domestic banks each quarter. A net percentage is the share of "
+    "Senior Loan Officer Opinion Survey of domestic banks, each quarter. In the October 2026 survey 50 banks answered "
+    "the card-standards question (11 more said they do not issue cards), so one bank is about two points of a net "
+    "percentage. A net percentage is the share of "
     "banks answering one way minus the share answering the other: positive on the standards line means more banks "
     "tightened than eased, positive on the demand line means more saw demand strengthen than weaken. Standards "
     "tightening while demand weakens is a lender-led contraction; demand weakening on its own is the borrower's "
@@ -1693,7 +1695,7 @@ HEADLINES = [
     (("card_nco_rate_sa", "COMBANKS_ALL", "all", "Q", "fred"), "Card charge-off rate, annualized, commercial banks (Fed, SA)", "rate", "card_nco"),
     (("hhdc_card_transition_dq90", "CCP_ALL", "all", "Q", "nyfed_hhdc"), "Card balances newly 90+ days late, annualized flow (NY Fed)", "rate", "hhdc_dq90_by_age"),
     (("y14_card_pay_minimum_share", "Y14_CARD_FILERS", "all", "Q", "phillyfed"), "Accounts paying only the minimum, large banks (Philly Fed)", "rate", "y14_payment_behavior"),
-    (("sce_card_rejection_rate", "SCE_ALL", "all", "T", "nyfed_sce"), "Card applications refused, of those who applied (NY Fed survey, about 270 applicants)", "rate", "card_access"),
+    (("sce_card_rejection_rate", "SCE_ALL", "all", "T", "nyfed_sce"), "Card applications refused, of those who applied (NY Fed survey, about {applicants} applicants)", "rate", "card_access"),
     (("sce_lender_closed_rate", "SCE_ALL", "all", "T", "nyfed_sce"), "Had an account closed by a lender (NY Fed survey)", "rate", "lender_closures"),
     (("debt_service_ratio_consumer", "US_HOUSEHOLDS", "all", "Q", "fred"), "Consumer debt payments as a share of disposable income (Fed)", "rate", "debt_service"),
     (("unemployment_rate_sa", "US_ECONOMY", "all", "M", "fred"), "Unemployment rate (BLS)", "rate", "losses_vs_labor"),
@@ -1703,6 +1705,14 @@ HEADLINES = [
     (("cct_card_originations_sa", "CFPB_CCP_ALL", "all", "M", "cfpb_cct"), "New credit cards opened in the month, all lenders (CFPB, SA)", "millions", "cct_originations"),
     (("initial_claims_sa", "US_ECONOMY", "all", "W", "fred"), "Initial jobless claims, week ending (DOL, SA)", "thousands", "jobless_claims"),
 ]
+
+# Readings printed to one decimal instead of two, because their samples do not carry a second one (REVIEW.md
+# credit-A-10): the SLOOS card question is answered by about 50 banks, so one bank is two points and "4.00%, -0.20 pp
+# on the year" was no bank at all; the card-refusal rate rests on the 250 to 270 respondents of a wave who applied.
+HEADLINE_DECIMALS = {
+    "sloos_card_standards_net_tightening": 1,
+    "sce_card_rejection_rate": 1,
+}
 
 
 def _connect(
@@ -2504,17 +2514,18 @@ def _thesis_verdict(tests: list[dict]) -> str:
 COUNT_KINDS = {"level", "millions", "thousands"}  # amounts: the change on the year is a percentage, no benchmark
 
 
-def _fmt_value(v: float, kind: str) -> str:
+def _fmt_value(v: float, kind: str, decimals: int = 2) -> str:
     if kind == "level":
         return f"${v:,.0f}bn"
     if kind == "millions":
         return f"{v:.2f} million"
     if kind == "thousands":
         return f"{v:,.0f} thousand"
-    return f"{v:.2f}%"
+    return f"{v:.{decimals}f}%"
 
 
-def _headline(facts: pd.DataFrame, key: tuple, label: str, kind: str, today: dt.date, chart: str | None = None) -> dict | None:
+def _headline(facts: pd.DataFrame, key: tuple, label: str, kind: str, today: dt.date, chart: str | None = None,
+              decimals: int = 2) -> dict | None:
     metric, entity, tier, pt, source = key
     s = facts[
         (facts["metric"] == metric) & (facts["entity"] == entity) & (facts["tier"] == tier)
@@ -2532,12 +2543,12 @@ def _headline(facts: pd.DataFrame, key: tuple, label: str, kind: str, today: dt.
         if kind in COUNT_KINDS:
             change = f"{100 * (latest / year_ago - 1):+.1f}% on the year" if year_ago else None
         else:
-            change = f"{latest - year_ago:+.2f} pp on the year"
+            change = f"{latest - year_ago:+.{decimals}f} pp on the year"
     bench = None
     if kind == "rate":
         window = [v for d, v in values.items() if BENCHMARK_WINDOW[0] <= d <= BENCHMARK_WINDOW[1]]
         if window:
-            bench = f"{BENCHMARK_LABEL} {sum(window) / len(window):.2f}%"
+            bench = f"{BENCHMARK_LABEL} {sum(window) / len(window):.{decimals}f}%"
     # highest or lowest since: the most recent earlier period at or beyond the latest value
     earlier = [(d, v) for d, v in values.items() if d < latest_d]
     flag = None
@@ -2559,7 +2570,7 @@ def _headline(facts: pd.DataFrame, key: tuple, label: str, kind: str, today: dt.
             elif years_lo >= 3:
                 flag = f"lowest{unit} since {period_label(since_lo, pt)}"
     parts = [p for p in (change, bench, flag) if p]
-    text = f"{_fmt_value(latest, kind)} in {period_label(latest_d, pt)}" + (", " + ", ".join(parts) if parts else "")
+    text = f"{_fmt_value(latest, kind, decimals)} in {period_label(latest_d, pt)}" + (", " + ", ".join(parts) if parts else "")
     return {"label": label, "text": text, "source": source, "source_label": SOURCE_LABELS.get(source, source), "chart": chart}
 
 
@@ -2567,10 +2578,35 @@ def headlines(facts: pd.DataFrame, today: dt.date) -> list[dict]:
     """The latest-readings block, computed from facts: no model, no adjectives, every number traceable to a series."""
     out = []
     for key, label, kind, chart in HEADLINES:
-        h = _headline(facts, key, label, kind, today, chart)
+        if "{applicants}" in label:
+            n = _sce_card_applicants(facts, today)
+            label = label.format(applicants=n) if n else label.replace(", about {applicants} applicants", "")
+        h = _headline(facts, key, label, kind, today, chart, HEADLINE_DECIMALS.get(key[0], 2))
         if h:
             out.append(h)
     return out
+
+
+def _sce_card_applicants(facts: pd.DataFrame, today: dt.date) -> int | None:
+    """About how many respondents of the newest Credit Access wave applied for a card, to the nearest ten: the
+    wave's respondents times the share who applied (a weighted share on an unweighted count, hence 'about').
+
+    The refusal rate is a share of these people, not of the whole sample, and the label says how many they are
+    (REVIEW.md credit-A-10). The count was typed into the label as 270 from the June 2026 wave; in October 2026 it
+    was 250, so it is computed from the two series the fetcher already loads."""
+    if facts.empty:
+        return None
+    s = facts[(facts["source"] == "nyfed_sce") & (facts["entity"] == "SCE_ALL") & (facts["period_type"] == "T")
+              & (facts["period_end"].dt.date <= today)]
+    obs = s[s["metric"] == "sce_observations"].set_index("period_end")["value"].astype(float)
+    applied = s[s["metric"] == "sce_card_application_rate"].set_index("period_end")["value"].astype(float)
+    refused = s[s["metric"] == "sce_card_rejection_rate"]["period_end"]
+    if refused.empty:
+        return None
+    wave = refused.max()  # the wave the headline reads
+    if wave not in obs.index or wave not in applied.index:
+        return None
+    return int(round(obs[wave] * applied[wave] / 100, -1))
 
 
 def preview_description(items: list[dict], health_summary: dict) -> str:

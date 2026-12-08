@@ -379,7 +379,8 @@ def test_latest_readings_are_computed_from_the_facts(page, session_paths, fixtur
     apr = next(h for h in items if h["label"].startswith("APR paid"))["text"]
     assert apr.startswith("22.15% in 2026 Q2, ") and "pp on the year" in apr and BENCHMARK_LABEL in apr
     sloos = next(h for h in items if h["label"].startswith("Banks tightening"))["text"]
-    assert sloos.startswith("6.70% in 2026 Q2") and BENCHMARK_LABEL not in sloos  # a net balance has no benchmark
+    # a net balance has no benchmark, and about 50 banks do not carry a second decimal (REVIEW.md credit-A-10)
+    assert sloos.startswith("6.7% in 2026 Q2, ") and BENCHMARK_LABEL not in sloos
     assert ('<strong><a href="#revolving_level" title="Go to the chart">Revolving consumer credit, all lenders (Fed G.19, SA)</a>:</strong> $1,357bn in Jul 2026' in html)
     text = (session_paths.docs / "latest.txt").read_text(encoding="utf-8")  # written by the page fixture
     assert text.startswith("US credit card data, latest readings (") and "- Revolving consumer credit" in text
@@ -1580,3 +1581,53 @@ def test_every_view_derived_series_carries_its_own_about_note_not_an_inputs_note
     nco_notes = [a["note"] for a in by_id["nco_by_issuer"]["about"]]
     assert nco_notes and all("Annualized quarterly net charge-off rate" in n for n in nco_notes)
     assert all("Net charge-offs of credit card plan loans during the quarter" not in n for n in nco_notes)
+
+
+def test_small_sample_headlines_print_one_decimal_and_count_their_applicants(page, fixture_facts):
+    """REVIEW.md credit-A-10, the half left open on 2026-11-22. The two labels gained their sample sizes, but the
+    readings still printed two decimals ("4.00% ... -0.20 pp on the year" from about 50 banks, where one bank is two
+    points), the chart note beside the SLOOS headline said "about 45 domestic banks", and the "about 270 applicants"
+    typed into the refusal label was the June 2026 wave's (the October wave had about 250). Both readings print one
+    decimal, the applicant count is computed from the wave's respondents and application rate, and the SLOOS note
+    gives the count the Fed's October 2026 table states (question 18: 50 banks, read on 2026-12-08)."""
+    from carddash.render import HEADLINE_DECIMALS, SLOOS_NOTE, _sce_card_applicants
+
+    html, _ = page
+    items = {h["label"]: h["text"] for h in headlines(fixture_facts, TODAY)}
+    sloos = next(t for label, t in items.items() if label.startswith("Banks tightening card standards, net (SLOOS, about 50 banks)"))
+    assert re.fullmatch(r"-?\d+\.\d% in 20\d\d Q[1-4](, [+-]\d+\.\d pp on the year)?", sloos), sloos
+    refused_label = next(label for label in items if label.startswith("Card applications refused"))
+    assert re.fullmatch(r"\d+\.\d% in [A-Z][a-z]{2} 20\d\d, [+-]\d+\.\d pp on the year, 2015-2019 average \d+\.\d%",
+                        items[refused_label]), items[refused_label]
+    # nothing else lost a decimal: the APR, a census of 50 issuers' accounts, keeps two
+    assert set(HEADLINE_DECIMALS) == {"sloos_card_standards_net_tightening", "sce_card_rejection_rate"}
+    apr = next(t for label, t in items.items() if label.startswith("APR paid by revolvers"))
+    assert re.match(r"\d+\.\d\d% in 2026 Q2, [+-]\d+\.\d\d pp on the year", apr), apr
+
+    # the applicant count is the newest wave's respondents times the share who applied, to the nearest ten
+    sce = fixture_facts[(fixture_facts["source"] == "nyfed_sce") & (fixture_facts["entity"] == "SCE_ALL")]
+    wave = sce.loc[sce["metric"] == "sce_card_rejection_rate", "period_end"].max()
+    at = sce[sce["period_end"] == wave].set_index("metric")["value"].astype(float)
+    n = _sce_card_applicants(fixture_facts, TODAY)
+    assert n == int(round(at["sce_observations"] * at["sce_card_application_rate"] / 100, -1)) == 270  # June 2026: 895 x 29.9%
+    assert refused_label.endswith(f"(NY Fed survey, about {n} applicants)") and "{" not in refused_label
+    assert "about 270 applicants" in html and "{applicants}" not in html
+    # the October 2026 wave as loaded on the live page: 944 respondents, 26.37% applied, so about 250, not 270
+    later = sce[(sce["period_end"] == wave) & sce["metric"].isin(
+        ["sce_observations", "sce_card_application_rate", "sce_card_rejection_rate"])].copy()
+    later["period_end"] = pd.Timestamp("2026-10-31")
+    later["value"] = later["metric"].map(
+        {"sce_observations": 944.0, "sce_card_application_rate": 26.37069702, "sce_card_rejection_rate": 14.80785465})
+    oct_facts = coerce_facts(pd.concat([fixture_facts, later], ignore_index=True))
+    oct_items = {h["label"]: h["text"] for h in headlines(oct_facts, dt.date(2026, 12, 8))}
+    oct_label = next(label for label in oct_items if label.startswith("Card applications refused"))
+    assert oct_label.endswith("(NY Fed survey, about 250 applicants)")
+    assert oct_items[oct_label].startswith("14.8% in Oct 2026, ")
+    # a wave without its respondent count says nothing rather than repeating an old count
+    no_obs = oct_facts[~((oct_facts["metric"] == "sce_observations") & (oct_facts["period_end"] == pd.Timestamp("2026-10-31")))]
+    labels = [h["label"] for h in headlines(no_obs, dt.date(2026, 12, 8))]
+    assert "Card applications refused, of those who applied (NY Fed survey)" in labels
+
+    # the note beside the SLOOS charts agrees with the headline's "about 50 banks"
+    assert "about 45 domestic banks" not in html
+    assert "In the October 2026 survey 50 banks answered the card-standards question" in SLOOS_NOTE

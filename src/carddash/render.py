@@ -2819,31 +2819,53 @@ def _run_revisions(revisions: pd.DataFrame, meta_idx: dict, run: str | None) -> 
     return {"n": n, "listed": listed}
 
 
-def _new_periods(facts: pd.DataFrame, run: str | None) -> list[dict]:
-    """Per source and cadence, the periods the run stamped `run` added beyond what earlier runs had loaded: rows
-    carrying the run's pulled_at whose period_end is later than every period_end loaded by an earlier run (unchanged
-    values keep the pulled_at of the run that first loaded them). A revised value in an old period is not a new
-    period, even when a source re-publishes a whole quarter."""
+def _new_periods(facts: pd.DataFrame, run: str | None, revisions: pd.DataFrame) -> list[dict]:
+    """Per source and cadence, the periods the run stamped `run` added, judged SERIES BY SERIES: a row carrying the
+    run's pulled_at whose period_end is later than every period its own series held before the run.
+
+    A row carries the run's stamp when it is new or when its value was revised (unchanged values keep the stamp of
+    the run that first loaded them), and the run's rows in revisions.csv say which: a revised value is not a new
+    period, even when it is the series' newest or a source re-publishes a whole quarter. A period filled in behind
+    a series' newest one is not listed either.
+
+    Until 2026-12-08 the frontier was the newest period of the whole SOURCE at that cadence, and fred is forty
+    series on different calendars. A release that lands after a later-dated one was therefore never listed: the
+    page said "No new periods in this run" on 2026-12-05, the run that loaded November's unemployment rate (the
+    prime rate had reached November three days earlier), left 2026 Q3 out on 2026-12-02 when the Fed's charge-off
+    and delinquency rates arrived, and left October out on 2026-12-08 when the G.19 did. Each entry counts the
+    series behind it, because a source can now list a month older than one it already shows."""
     if facts.empty or not run:
         return []
+    cols = ["source", *[c for c in SERIES_KEY if c != "source"], "period_end"]
+    revised: set[tuple] = set()
+    if revisions is not None and not revisions.empty:
+        rev = revisions[revisions["pulled_at"] == run]
+        revised = set(zip(*[rev[c].astype(str) for c in cols[:-1]], pd.to_datetime(rev["period_end"])))
     out = []
     for source, grp in facts.groupby("source", sort=True):
-        this = grp[grp["pulled_at"] == run]
-        if this.empty:
+        stamped = grp[grp["pulled_at"] == run]
+        if stamped.empty:
             continue
-        prior = grp[grp["pulled_at"] != run]
+        first_load = len(stamped) == len(grp)
+        keys = zip(*[stamped[c].astype(str) for c in cols[:-1]], stamped["period_end"])
+        added = stamped[[k not in revised for k in keys]]
+        held = grp.drop(index=added.index)  # what each series held before the run, the rows the run revised included
+        frontier = held.groupby(SERIES_KEY, sort=False)["period_end"].max().to_dict()
         items = []
-        for pt, sub in this.groupby("period_type", sort=True):
-            earlier = prior.loc[prior["period_type"] == pt, "period_end"]
-            frontier = earlier.max() if not earlier.empty else None
-            new = sorted({d for d in sub["period_end"] if frontier is None or d > frontier})
+        for pt, sub in added.groupby("period_type", sort=True):
+            new: dict[pd.Timestamp, set] = {}
+            for key, d in zip(zip(*[sub[c] for c in SERIES_KEY]), sub["period_end"]):
+                if key not in frontier or d > frontier[key]:
+                    new.setdefault(d, set()).add(key)
             if not new:
                 continue
+            periods = sorted(new)
             word = PERIOD_WORDS.get(pt, pt)
-            if prior.empty or len(new) > MAX_LISTED_PERIODS:
-                items.append(f"{len(new)} {word} periods through {period_label(new[-1].date(), pt)}")
+            if first_load or len(periods) > MAX_LISTED_PERIODS:
+                items.append(f"{len(periods)} {word} periods through {period_label(periods[-1].date(), pt)}")
             else:
-                items.append(", ".join(period_label(d.date(), pt) for d in new) + f" ({word})")
+                n_series = len(set().union(*new.values()))
+                items.append(", ".join(period_label(d.date(), pt) for d in periods) + f" ({word}, {n_series} series)")
         if items:
             out.append({"source": str(source), "label": SOURCE_LABELS.get(str(source), str(source)), "periods": items})
     return out
@@ -2930,7 +2952,7 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
         thesis_claim=THESIS_CLAIM,
         run=run,
         revisions=_run_revisions(revisions, meta_idx, run),
-        new_periods=_new_periods(facts, run),
+        new_periods=_new_periods(facts, run, revisions),
         mixed_sa=mixed_sa_charts(meta_idx),
         has_revisions_csv=paths.revisions_csv.exists(),
         sources=[SOURCE_LABELS[s] for s in SOURCE_LABELS if s in health],

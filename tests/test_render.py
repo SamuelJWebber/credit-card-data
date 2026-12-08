@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from carddash.loader import write_facts
+from carddash.loader import REVISION_COLUMNS, write_facts
 from carddash.render import (
     BENCHMARK_LABEL,
     THESIS_NOTE,
@@ -599,12 +599,89 @@ def test_new_periods_are_the_periods_only_this_run_loaded(fixture_facts):
     revised = (facts["source"] == "fred") & (facts["period_type"] == "Q") & (facts["period_end"] == pd.Timestamp("2025-12-31"))
     facts.loc[revised, "pulled_at"] = RUN2  # a revised value in an old period is not a new period
     facts.loc[facts["source"] == "tccp", "pulled_at"] = RUN2  # a source loaded for the first time in this run
-    out = _new_periods(coerce_facts(facts), RUN2)
+    no_revisions = pd.DataFrame(columns=REVISION_COLUMNS)
+    out = _new_periods(coerce_facts(facts), RUN2, no_revisions)
     assert [o["source"] for o in out] == ["fred", "tccp"]
-    assert out[0]["periods"] == ["Jul 2026, Aug 2026 (monthly)"]
+    # a series counts when one of the two months is later than everything it held; the fixtures' monthly fred
+    # series do not all end in the same month, and a series that ends earlier has nothing new
+    n = facts.loc[fred_m & facts["period_end"].isin(latest_two), SERIES_KEY].drop_duplicates().shape[0]
+    assert n > 1
+    assert out[0]["periods"] == [f"Jul 2026, Aug 2026 (monthly, {n} series)"]
     assert out[1]["periods"] == ["2 semiannual periods through 2025 H2"]  # the two checked-in workbooks
-    assert _new_periods(coerce_facts(facts), None) == []
-    assert _new_periods(coerce_facts(facts.iloc[0:0]), RUN2) == []
+    assert _new_periods(coerce_facts(facts), None, no_revisions) == []
+    assert _new_periods(coerce_facts(facts.iloc[0:0]), RUN2, no_revisions) == []
+
+
+def _fact_rows(rows: list[tuple]) -> pd.DataFrame:
+    """(metric, entity, period_type, period_end, value, pulled_at) -> facts for source fred."""
+    return coerce_facts(pd.DataFrame(
+        [{"metric": m, "entity": e, "entity_type": "aggregate", "tier": "all", "period_end": d, "period_type": pt,
+          "value": v, "source": "fred", "pulled_at": at} for m, e, pt, d, v, at in rows]
+    ))
+
+
+def _revision_rows(rows: list[tuple]) -> pd.DataFrame:
+    """(metric, entity, period_type, period_end, old, new, pulled_at) -> revisions.csv rows as read_revisions gives them."""
+    return pd.DataFrame(
+        [{"pulled_at": at, "source": "fred", "metric": m, "entity": e, "tier": "all", "period_type": pt, "period_end": d,
+          "old_value": str(old), "new_value": str(new), "abs_change": str(new - old), "rel_change": str(abs(new - old) / old)}
+         for m, e, pt, d, old, new, at in rows], columns=REVISION_COLUMNS,
+    )
+
+
+def test_a_release_that_lands_after_a_later_dated_one_is_still_a_new_period():
+    """Found 2026-12-08 on the published page. A source is many series on different calendars, and the frontier
+    used to be the newest period of the whole source at that cadence. The run of 2026-12-05 loaded November's
+    unemployment rate and the page said 'No new periods in this run', because the prime rate had reached November
+    on 2026-12-02; the week of bank card loans it also loaded was older than the newest Bankrate week. The rows
+    below are that run's, from the diff of data/facts.csv in commit 8a0f557."""
+    run0, run1, run2 = "2026-11-28T03:52:00Z", "2026-12-02T17:23:33Z", "2026-12-05T03:33:23Z"
+    facts = _fact_rows([
+        ("prime_rate", "COMBANKS_ALL", "M", "2026-10-31", 7.0, run0),
+        ("prime_rate", "COMBANKS_ALL", "M", "2026-11-30", 7.0, run1),
+        ("unemployment_rate_sa", "US_ECONOMY", "M", "2026-10-31", 4.1, run0),
+        ("unemployment_rate_sa", "US_ECONOMY", "M", "2026-11-30", 4.0, run2),
+        ("bank_card_loans_sa", "COMBANKS_ALL", "W", "2026-11-18", 1101.2, run0),
+        ("bank_card_loans_sa", "COMBANKS_ALL", "W", "2026-11-25", 1104.5497, run2),
+        ("card_apr_advertised", "BANKRATE", "W", "2026-12-02", 20.1, run1),
+    ])
+    out = _new_periods(facts, run2, pd.DataFrame(columns=REVISION_COLUMNS))
+    assert [o["source"] for o in out] == ["fred"]
+    assert out[0]["periods"] == ["Nov 2026 (monthly, 1 series)", "2026-11-25 (weekly, 1 series)"]
+    # the earlier run, read the same way: only the prime rate's November and the Bankrate week were new in it
+    assert _new_periods(facts, run1, pd.DataFrame(columns=REVISION_COLUMNS))[0]["periods"] == [
+        "Nov 2026 (monthly, 1 series)", "2026-12-02 (weekly, 1 series)"]
+
+
+def test_a_revised_value_is_not_a_new_period_even_when_it_is_the_series_newest():
+    """The G.19 of 2026-12-07 as the run of 2026-12-08 loaded it (commit d441dfb): October is new for the G.19
+    series, August and September were revised in the same run and carry the same stamp, and November was already
+    on the page from the jobs report. Only October is a new period. The run's rows in revisions.csv are what tell
+    a revised row from a new one; a series whose newest value was only revised has nothing new."""
+    run1, run2 = "2026-12-05T03:33:23Z", "2026-12-08T07:34:19Z"
+    facts = _fact_rows([
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-07-31", 1354.0, run1),
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-08-31", 1349.12528, run2),
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-09-30", 1364.23538, run2),
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-10-31", 1361.29966, run2),
+        ("revolving_credit_nsa", "CREDIT_UNIONS", "M", "2026-09-30", 88.73502, run2),
+        ("revolving_credit_nsa", "CREDIT_UNIONS", "M", "2026-10-31", 89.30103, run2),
+        ("consumer_credit_total_sa", "ALL_HOLDERS", "M", "2026-08-31", 5200.0, run1),
+        ("consumer_credit_total_sa", "ALL_HOLDERS", "M", "2026-09-30", 5215.0, run2),  # revised, nothing new
+        ("unemployment_rate_sa", "US_ECONOMY", "M", "2026-11-30", 4.0, run1),
+        ("card_nco_rate_sa", "COMBANKS_ALL", "Q", "2026-06-30", 3.82, run1),
+        ("card_nco_rate_sa", "COMBANKS_ALL", "Q", "2026-03-31", 3.84, run2),  # filled in behind the newest: not listed
+    ])
+    revisions = _revision_rows([
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-08-31", 1352.15435, 1349.12528, run2),
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-09-30", 1368.45296, 1364.23538, run2),
+        ("revolving_credit_nsa", "CREDIT_UNIONS", "M", "2026-09-30", 90.28, 88.73502, run2),
+        ("consumer_credit_total_sa", "ALL_HOLDERS", "M", "2026-09-30", 5219.0, 5215.0, run2),
+        ("revolving_credit_sa", "ALL_HOLDERS", "M", "2026-07-31", 1357.0, 1354.0, run1),  # an earlier run's revision
+    ])
+    out = _new_periods(facts, run2, revisions)
+    assert [o["source"] for o in out] == ["fred"]
+    assert out[0]["periods"] == ["Oct 2026 (monthly, 2 series)"]
 
 
 def test_holder_and_sloos_demand_charts(page):

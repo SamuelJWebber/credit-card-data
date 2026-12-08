@@ -3,6 +3,15 @@
 Rewritten **2026-11-28**. Read `CLAUDE.md` first for the rules, then this for what is true now.
 **Rewrite this file at the end of every session, never append.** Under 150 lines.
 
+## Parked branches
+
+- `claude/overnight-2026-12-08` (2026-12-08; three commits on `main` at `d441dfb`; not merged, no PR). The "New
+  periods loaded in this run" block judged series by series (the page said "No new periods" on 2026-12-05 while
+  loading November unemployment, and does not list the October G.19 today); the method section's list of charts
+  that mix SA and NSA computed from `series.csv` (it said five, seven do); one decimal and computed sample sizes on
+  the SLOOS and card-refusal readings. Receipts, the G.19 check and what waits on the owner:
+  `OVERNIGHT-2026-12-08.md` on that branch.
+
 ## State
 
 - The repo is `SamuelJWebber/credit-card-data` (public) and the site https://samueljwebber.github.io/credit-card-data/.

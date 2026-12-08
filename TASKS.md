@@ -694,6 +694,15 @@ Not done, and why: round 1's improvement 6 (one copy of the CSVs) buys nothing, 
 docs/data/facts.csv are one git blob (so are the revisions files); improvement 7 (credit unions on the issuer charts)
 is still a scope call for the user.
 
+## G.19 on GitHub's runner (2026-12-08, workspace work order WO-CREDIT-CARD-DATA-3)
+
+After each release the G.19 check ran only by hand, and the laptop is off from 2026-12-14 for about five releases.
+The default mode also failed on a fixture-only entry that had moved, which `carddash check` calls REVISED.
+
+| # | Task | Pass condition | Status |
+|---|------|----------------|--------|
+| 60 | `verify_g19.py` grades a moved fixture-only entry REVISED; `g19.yml` runs the check after each release | REVISED for a moved fixture-only G.19 entry, exit 0; g19.yml green on a manual run; pytest green | open: code and tests on branch `ccr-e080e833-vx3z9t`; the workflow on main waits for the owner's yes |
+
 ## v1.5 (after two green releases)
 - Order (from the 2026-09-07 scouting): NY Fed SCE Credit Access first (direct xlsx, no gate, about half a session), then CFPB complaints via the trends endpoint (one session), then BEA PCE detail via the keyless NipaDataM.txt flat file (the API needs a key; half to one session), then Census Monthly Retail Trade via the keyless mrtssales92-present.xlsx (the API needs a key even at low volume; one session). Details, URLs and risks in design/handoff-2026-09-07.html §3.
 - Spend panel.

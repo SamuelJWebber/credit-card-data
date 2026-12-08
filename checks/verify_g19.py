@@ -16,6 +16,11 @@ asks whether the release each entry cites (its origin_url, a dated archive page 
 which never changes) states that number, so it must pass for fixture-only entries too, forever (REVIEW.md R1-11:
 origin_url used to be the 'current' page, which stops showing a number one release later).
 
+In the default and --rebase modes a fixture-only entry (check_live: false) that the current page no longer matches
+prints REVISED, as `carddash check --all` does: it was never meant to hold, it is checked against its own fixture
+(tests/test_golden.py), and it gets no re-based candidate. It still counts as compared. --provenance has no REVISED:
+the release an entry cites must state its number, live or not.
+
 It fails closed (REVIEW.md R2-4). A page that does not answer 200, or carries no 'Release Date', is an error, not
 a release with nothing in it: that once turned an 'Access Denied' page into 13 SKIPs, "all checked entries match"
 and exit 0. The last line counts what was compared, and the exit code is 1 when nothing was, or when more entries
@@ -223,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
             released[url] = when
         return pages[url]
 
-    bad = passed = aged = missing = 0
+    bad = passed = aged = missing = revised = 0
     try:
         for e in entries:
             if not isinstance(e, dict):
@@ -276,18 +281,26 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"MISSING {eid}: {where} on the current page")
                 continue
             ok = abs(got - expected) <= tolerance
-            bad += 0 if ok else 1
-            passed += 1 if ok else 0
             where = url.split("/releases/g19/")[1].split("/")[0]
-            print(f"{'PASS' if ok else 'FAIL'} {eid}: page {got} vs golden {e['expected']} (column {col}, {where})")
-            if rebase and not ok:
-                candidates.append(rebased_entry(e, got, col, released[url]))
+            if ok:
+                passed += 1
+                grade = "PASS"
+            elif not provenance and not bool(e.get("check_live", True)):
+                revised += 1  # fixture-only: revised since it was copied, as carddash check --all grades it
+                grade = "REVISED"
+            else:
+                bad += 1
+                grade = "FAIL"
+                if rebase:
+                    candidates.append(rebased_entry(e, got, col, released[url]))
+            print(f"{grade} {eid}: page {got} vs golden {e['expected']} (column {col}, {where})")
     except CheckFailed as exc:
         print(f"ERROR {exc}. Nothing after this was checked.")
         return 1
     what = "the release each entry cites" if provenance else "the current release page"
-    checked = passed + bad
-    print(f"{checked} checked ({passed} PASS, {bad} FAIL), {aged} aged off the page, {missing} missing")
+    checked = passed + bad + revised
+    grades = f"{passed} PASS, {bad} FAIL" + ("" if provenance else f", {revised} REVISED")
+    print(f"{checked} checked ({grades}), {aged} aged off the page, {missing} missing")
     if checked == 0:
         print("0 entries checked: nothing was compared, so nothing is known to match")
         return 1
@@ -297,7 +310,13 @@ def main(argv: list[str] | None = None) -> int:
     if not provenance and aged > checked:
         print(f"too many entries aged off the page ({aged} skipped vs {checked} checked): has its layout changed?")
         return 1
-    print(f"all checked entries match {what}" if not bad else f"{bad} mismatch(es)")
+    if bad:
+        print(f"{bad} mismatch(es)")
+    elif revised:
+        print(f"every live entry matches {what}; {revised} fixture-only entr{'y' if revised == 1 else 'ies'} revised "
+              "since first published (checked against their fixtures, not counted as failures)")
+    else:
+        print(f"all checked entries match {what}")
     if candidates:
         print("\n# Re-based entries for checks/golden.yaml. Read each number on the page first; if a LIVE entry sits")
         print("# inside the revision window (golden.MIN_LIVE_AGE_MONTHS), make it fixture-only instead.")

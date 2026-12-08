@@ -12260,18 +12260,19 @@ consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-06-30,M,5043.53378,fred,
 consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-07-31,M,5055.95516,fred,2026-11-07T01:46:49Z
 consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-08-31,M,5058.66963,fred,2026-11-07T01:46:49Z
 consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-09-30,M,5071.96343,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-10-31,M,5079.87007,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-11-30,M,5083.20698,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-12-31,M,5098.82078,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-01-31,M,5103.27923,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-02-28,M,5110.55756,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-03-31,M,5131.42888,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,5152.69228,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,5155.91075,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,5170.75493,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,5188.38646,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,5196.57736,fred,2026-11-07T01:46:49Z
-consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,5224.41599,fred,2026-11-07T01:46:49Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-10-31,M,5079.86639,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-11-30,M,5083.19961,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2025-12-31,M,5098.80979,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-01-31,M,5103.26816,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-02-28,M,5110.5465,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-03-31,M,5131.41785,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,5152.68308,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,5155.90327,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,5170.77676,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,5184.88284,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,5192.15008,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,5218.24456,fred,2026-12-08T07:34:19Z
+consumer_credit_total_sa,ALL_HOLDERS,aggregate,all,2026-10-31,M,5224.39815,fred,2026-12-08T07:34:19Z
 consumer_dq_rate_sa,COMBANKS_ALL,aggregate,all,1987-03-31,Q,3.35,fred,2026-09-08T07:30:11Z
 consumer_dq_rate_sa,COMBANKS_ALL,aggregate,all,1987-06-30,Q,3.28,fred,2026-09-08T07:30:11Z
 consumer_dq_rate_sa,COMBANKS_ALL,aggregate,all,1987-09-30,Q,3.29,fred,2026-09-08T07:30:11Z
@@ -74124,18 +74125,19 @@ nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-06-30,M,3741.79167,fred,20
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-07-31,M,3745.67299,fred,2026-11-07T01:46:49Z
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-08-31,M,3750.35802,fred,2026-11-07T01:46:49Z
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-09-30,M,3759.24985,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-10-31,M,3762.77573,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-11-30,M,3766.83708,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-12-31,M,3774.49849,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-01-31,M,3777.18318,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-02-28,M,3783.26986,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-03-31,M,3793.24665,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,3802.71279,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,3808.06605,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,3816.33624,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,3831.26371,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,3844.42302,fred,2026-11-07T01:46:49Z
-nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,3855.96304,fred,2026-11-07T01:46:49Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-10-31,M,3762.77205,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-11-30,M,3766.8297,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-12-31,M,3774.4875,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-01-31,M,3777.17211,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-02-28,M,3783.25881,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-03-31,M,3793.23563,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,3802.70493,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,3808.06124,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,3816.36008,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,3830.59704,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,3843.0248,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,3854.00918,fred,2026-12-08T07:34:19Z
+nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-10-31,M,3863.09849,fred,2026-12-08T07:34:19Z
 pce_clothing_saar,US_HOUSEHOLDS,aggregate,all,1959-01-31,M,24.379,bea,2026-09-08T19:42:42Z
 pce_clothing_saar,US_HOUSEHOLDS,aggregate,all,1959-02-28,M,25.169,bea,2026-09-08T19:42:42Z
 pce_clothing_saar,US_HOUSEHOLDS,aggregate,all,1959-03-31,M,24.807,bea,2026-09-08T19:42:42Z
@@ -87505,12 +87507,13 @@ revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2025-12-31,M,1324.32229,fred,2026
 revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-01-31,M,1294.07742,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-02-28,M,1274.29494,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-03-31,M,1277.41883,fred,2026-09-10T21:59:26Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-04-30,M,1291.81129,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-05-31,M,1300.51361,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-06-30,M,1308.97625,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-07-31,M,1316.04829,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-08-31,M,1314.96825,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-09-30,M,1323.15231,fred,2026-11-07T01:46:49Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-04-30,M,1291.80996,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-05-31,M,1300.51093,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-06-30,M,1308.97424,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-07-31,M,1313.21134,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-08-31,M,1311.93918,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-09-30,M,1318.93473,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,ALL_HOLDERS,aggregate,all,2026-10-31,M,1319.41697,fred,2026-12-08T07:34:19Z
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,1984-01-31,M,0.067,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,1984-02-29,M,0.138,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,1984-03-31,M,0.21,fred,2026-09-08T18:42:01Z
@@ -88021,9 +88024,10 @@ revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-03-31,M,86.48522,fred,2026
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-04-30,M,86.73122,fred,2026-09-10T21:59:26Z
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-05-31,M,86.80515,fred,2026-09-10T21:59:26Z
 revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-06-30,M,87.65373,fred,2026-10-08T01:46:47Z
-revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-07-31,M,88.33011,fred,2026-10-08T01:46:47Z
-revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-08-31,M,88.8153,fred,2026-10-08T01:46:47Z
-revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-09-30,M,90.28172,fred,2026-11-07T01:46:49Z
+revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-07-31,M,87.82568,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-08-31,M,87.80091,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-09-30,M,88.73502,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,CREDIT_UNIONS,aggregate,all,2026-10-31,M,89.30103,fred,2026-12-08T07:34:19Z
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,1968-01-31,M,1.401,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,1968-02-29,M,1.418,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,1968-03-31,M,1.439,fred,2026-09-08T18:42:01Z
@@ -88723,12 +88727,13 @@ revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2025-12-31,M,1219.734
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-01-31,M,1189.19761,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-02-28,M,1171.71415,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-03-31,M,1175.75595,fred,2026-09-10T21:59:26Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-04-30,M,1189.80787,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-05-31,M,1198.40693,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-06-30,M,1206.01997,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-07-31,M,1212.54728,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-08-31,M,1211.14299,fred,2026-11-07T01:46:49Z
-revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-09-30,M,1218.05184,fred,2026-11-07T01:46:49Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-04-30,M,1189.80654,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-05-31,M,1198.40425,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-06-30,M,1206.01796,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-07-31,M,1210.21475,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-08-31,M,1209.12831,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-09-30,M,1215.38096,fred,2026-12-08T07:34:19Z
+revolving_credit_nsa,DEPOSITORY_INSTITUTIONS,aggregate,all,2026-10-31,M,1215.33246,fred,2026-12-08T07:34:19Z
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,1984-12-31,M,0.08,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,1985-01-31,M,0.295,fred,2026-09-08T18:42:01Z
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,1985-02-28,M,0.51,fred,2026-09-08T18:42:01Z
@@ -89231,6 +89236,7 @@ revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,2026-06-30,M,15.30255,fred,
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,2026-07-31,M,15.17091,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,2026-08-31,M,15.00996,fred,2026-11-07T01:46:49Z
 revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,2026-09-30,M,14.81875,fred,2026-11-07T01:46:49Z
+revolving_credit_nsa,FINANCE_COMPANIES,aggregate,all,2026-10-31,M,14.78348,fred,2026-12-08T07:34:19Z
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,1968-01-31,M,1.31677,fred,2026-09-07T17:34:59Z
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,1968-02-29,M,1.35878,fred,2026-09-07T17:34:59Z
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,1968-03-31,M,1.41275,fred,2026-09-07T17:34:59Z
@@ -89930,12 +89936,13 @@ revolving_credit_sa,ALL_HOLDERS,aggregate,all,2025-12-31,M,1324.32229,fred,2026-
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-01-31,M,1326.09605,fred,2026-11-07T01:46:49Z
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-02-28,M,1327.2877,fred,2026-11-07T01:46:49Z
 revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-03-31,M,1338.18222,fred,2026-09-09T00:01:18Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,1349.97948,fred,2026-11-07T01:46:49Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,1347.8447,fred,2026-11-07T01:46:49Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,1354.41869,fred,2026-09-09T00:01:18Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,1357.12275,fred,2026-11-07T01:46:49Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,1352.15435,fred,2026-11-07T01:46:49Z
-revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,1368.45296,fred,2026-11-07T01:46:49Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-04-30,M,1349.97815,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-05-31,M,1347.84202,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-06-30,M,1354.41668,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-07-31,M,1354.2858,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-08-31,M,1349.12528,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-09-30,M,1364.23538,fred,2026-12-08T07:34:19Z
+revolving_credit_sa,ALL_HOLDERS,aggregate,all,2026-10-31,M,1361.29966,fred,2026-12-08T07:34:19Z
 saving_rate,US_HOUSEHOLDS,aggregate,all,1959-01-31,M,11.3,fred,2026-09-08T07:30:11Z
 saving_rate,US_HOUSEHOLDS,aggregate,all,1959-02-28,M,10.6,fred,2026-09-08T07:30:11Z
 saving_rate,US_HOUSEHOLDS,aggregate,all,1959-03-31,M,10.3,fred,2026-09-08T07:30:11Z
@@ -92138,6 +92145,7 @@ sce_credit_year_ago_much_easier,SCE_ALL,aggregate,all,2026-07-31,M,1.049562454,n
 sce_credit_year_ago_much_easier,SCE_ALL,aggregate,all,2026-08-31,M,0.991093874,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_much_easier,SCE_ALL,aggregate,all,2026-09-30,M,1.840948939,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ago_much_easier,SCE_ALL,aggregate,all,2026-10-31,M,1.15252018,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ago_much_easier,SCE_ALL,aggregate,all,2026-11-30,M,1.705764055,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2013-06-30,M,13.09198189,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2013-07-31,M,11.53758144,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2013-08-31,M,16.92055702,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -92299,6 +92307,7 @@ sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2026-07-31,M,13.5067215,ny
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2026-08-31,M,15.30604744,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2026-09-30,M,15.4510088,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2026-10-31,M,14.30716324,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ago_much_harder,SCE_ALL,aggregate,all,2026-11-30,M,13.61260796,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2013-06-30,M,36.55633163,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2013-07-31,M,33.48142624,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2013-08-31,M,31.80849838,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -92460,6 +92469,7 @@ sce_credit_year_ago_same,SCE_ALL,aggregate,all,2026-07-31,M,48.02568817,nyfed_sc
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2026-08-31,M,45.65987778,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2026-09-30,M,41.68348312,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ago_same,SCE_ALL,aggregate,all,2026-10-31,M,44.23411179,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ago_same,SCE_ALL,aggregate,all,2026-11-30,M,42.90499496,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2013-06-30,M,19.71449852,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2013-07-31,M,18.35155869,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2013-08-31,M,16.46908569,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -92621,6 +92631,7 @@ sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2026-07-31,M,6.8911967
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2026-08-31,M,7.436961174,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2026-09-30,M,6.592463017,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2026-10-31,M,6.38517046,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ago_somewhat_easier,SCE_ALL,aggregate,all,2026-11-30,M,6.05884409,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2013-06-30,M,29.42883682,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2013-07-31,M,34.57063675,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2013-08-31,M,33.33099365,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -92782,6 +92793,7 @@ sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2026-07-31,M,30.526830
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2026-08-31,M,30.60601807,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2026-09-30,M,34.43209839,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2026-10-31,M,33.92103577,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ago_somewhat_harder,SCE_ALL,aggregate,all,2026-11-30,M,35.7177887,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2013-06-30,M,0.6510023475,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2013-07-31,M,2.417719126,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2013-08-31,M,1.302164912,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -92943,6 +92955,7 @@ sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2026-07-31,M,0.842143595
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2026-08-31,M,0.6642491221,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2026-09-30,M,1.530772328,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2026-10-31,M,1.174364567,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ahead_much_easier,SCE_ALL,aggregate,all,2026-11-30,M,0.7986957431,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2013-06-30,M,12.31251907,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2013-07-31,M,7.242376328,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2013-08-31,M,12.77720261,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -93104,6 +93117,7 @@ sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2026-07-31,M,12.98922539
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2026-08-31,M,14.00340557,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2026-09-30,M,15.97603798,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2026-10-31,M,13.10055256,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ahead_much_harder,SCE_ALL,aggregate,all,2026-11-30,M,12.50021458,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2013-06-30,M,39.40679932,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2013-07-31,M,34.31140137,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2013-08-31,M,34.75492859,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -93265,6 +93279,7 @@ sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2026-07-31,M,46.75119781,nyfed_
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2026-08-31,M,44.58588409,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2026-09-30,M,43.08443451,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2026-10-31,M,43.51118088,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ahead_same,SCE_ALL,aggregate,all,2026-11-30,M,44.59395599,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2013-06-30,M,19.65613556,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2013-07-31,M,19.32319832,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2013-08-31,M,17.68576813,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -93426,6 +93441,7 @@ sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2026-07-31,M,7.33269
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2026-08-31,M,6.695705414,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2026-09-30,M,6.610732555,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2026-10-31,M,6.849694729,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ahead_somewhat_easier,SCE_ALL,aggregate,all,2026-11-30,M,5.983668327,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2013-06-30,M,27.97354126,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2013-07-31,M,36.70530319,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2013-08-31,M,33.47993851,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -93587,6 +93603,7 @@ sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2026-07-31,M,32.0847
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2026-08-31,M,34.05075455,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2026-09-30,M,32.79802322,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2026-10-31,M,35.36420441,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_credit_year_ahead_somewhat_harder,SCE_ALL,aggregate,all,2026-11-30,M,36.12346649,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_discouraged_rate,AGE:40-59,age,all,2013-10-31,T,10.69044113,nyfed_sce,2026-09-08T07:45:41Z
 sce_discouraged_rate,AGE:40-59,age,all,2014-02-28,T,9.861489296,nyfed_sce,2026-09-08T07:45:41Z
 sce_discouraged_rate,AGE:40-59,age,all,2014-06-30,T,11.68169594,nyfed_sce,2026-09-08T07:45:41Z
@@ -94025,6 +94042,7 @@ sce_finances_year_ago_much_better,SCE_ALL,aggregate,all,2026-07-31,M,3.379894257
 sce_finances_year_ago_much_better,SCE_ALL,aggregate,all,2026-08-31,M,3.083806276,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_much_better,SCE_ALL,aggregate,all,2026-09-30,M,2.996189356,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ago_much_better,SCE_ALL,aggregate,all,2026-10-31,M,2.451012611,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ago_much_better,SCE_ALL,aggregate,all,2026-11-30,M,2.46222353,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2013-06-30,M,3.451514959,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2013-07-31,M,2.877252579,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2013-08-31,M,6.388512611,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94186,6 +94204,7 @@ sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2026-07-31,M,8.853544235,
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2026-08-31,M,9.186266899,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2026-09-30,M,9.131865501,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2026-10-31,M,11.85564327,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ago_much_worse,SCE_ALL,aggregate,all,2026-11-30,M,9.776256561,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2013-06-30,M,51.41869736,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2013-07-31,M,51.12363434,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2013-08-31,M,44.22554016,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94347,6 +94366,7 @@ sce_finances_year_ago_same,SCE_ALL,aggregate,all,2026-07-31,M,41.40426254,nyfed_
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2026-08-31,M,43.1285553,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2026-09-30,M,39.80487823,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ago_same,SCE_ALL,aggregate,all,2026-10-31,M,37.51698303,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ago_same,SCE_ALL,aggregate,all,2026-11-30,M,38.13355637,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2013-06-30,M,24.9576416,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2013-07-31,M,22.50114822,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2013-08-31,M,20.9291172,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94508,6 +94528,7 @@ sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2026-07-31,M,17.5973
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2026-08-31,M,15.1998291,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2026-09-30,M,14.89727879,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2026-10-31,M,17.32765388,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ago_somewhat_better,SCE_ALL,aggregate,all,2026-11-30,M,15.72569752,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2013-06-30,M,18.63082314,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2013-07-31,M,21.73950005,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2013-08-31,M,25.32026863,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94669,6 +94690,7 @@ sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2026-07-31,M,28.76492
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2026-08-31,M,29.40154266,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2026-09-30,M,33.16978836,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2026-10-31,M,30.84870911,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ago_somewhat_worse,SCE_ALL,aggregate,all,2026-11-30,M,33.90226364,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2013-06-30,M,1.73453629,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2013-07-31,M,6.561933517,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2013-08-31,M,4.036281586,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94830,6 +94852,7 @@ sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2026-07-31,M,4.3037719
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2026-08-31,M,3.542214632,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2026-09-30,M,4.740909576,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2026-10-31,M,3.543758154,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ahead_much_better,SCE_ALL,aggregate,all,2026-11-30,M,3.224271536,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2013-06-30,M,1.888405204,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2013-07-31,M,2.766726971,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2013-08-31,M,4.394320011,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -94991,6 +95014,7 @@ sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2026-07-31,M,6.91490173
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2026-08-31,M,6.821598053,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2026-09-30,M,8.37898159,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2026-10-31,M,8.336776733,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ahead_much_worse,SCE_ALL,aggregate,all,2026-11-30,M,4.4624753,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2013-06-30,M,50.41152573,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2013-07-31,M,46.74196625,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2013-08-31,M,44.08784103,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -95152,6 +95176,7 @@ sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2026-07-31,M,43.41903687,nyfe
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2026-08-31,M,41.49177933,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2026-09-30,M,41.47983551,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2026-10-31,M,40.21491241,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ahead_same,SCE_ALL,aggregate,all,2026-11-30,M,43.09912109,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2013-06-30,M,30.03284073,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2013-07-31,M,25.19327354,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2013-08-31,M,30.38209534,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -95313,6 +95338,7 @@ sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2026-07-31,M,22.02
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2026-08-31,M,22.32230568,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2026-09-30,M,19.32687759,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2026-10-31,M,20.64089584,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ahead_somewhat_better,SCE_ALL,aggregate,all,2026-11-30,M,23.64429283,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2013-06-30,M,15.93269062,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2013-07-31,M,18.73610115,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2013-08-31,M,17.0994606,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -95474,6 +95500,7 @@ sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2026-07-31,M,23.336
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2026-08-31,M,25.8221035,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2026-09-30,M,26.07339478,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2026-10-31,M,27.26365662,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_finances_year_ahead_somewhat_worse,SCE_ALL,aggregate,all,2026-11-30,M,25.56983948,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_lender_closed_rate,AGE:40-59,age,all,2013-10-31,T,5.789549351,nyfed_sce,2026-09-08T07:45:41Z
 sce_lender_closed_rate,AGE:40-59,age,all,2014-02-28,T,3.725182772,nyfed_sce,2026-09-08T07:45:41Z
 sce_lender_closed_rate,AGE:40-59,age,all,2014-06-30,T,5.825235367,nyfed_sce,2026-09-08T07:45:41Z
@@ -95912,6 +95939,7 @@ sce_miss_payment_prob,AGE:40-60,age,all,2026-07-31,M,12.8711338,nyfed_sce_monthl
 sce_miss_payment_prob,AGE:40-60,age,all,2026-08-31,M,14.67422771,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:40-60,age,all,2026-09-30,M,13.05419827,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,AGE:40-60,age,all,2026-10-31,M,15.58638859,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,AGE:40-60,age,all,2026-11-30,M,13.54164696,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,AGE:GT60,age,all,2013-06-30,M,5.480774403,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:GT60,age,all,2013-07-31,M,5.298732758,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:GT60,age,all,2013-08-31,M,7.733610153,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96073,6 +96101,7 @@ sce_miss_payment_prob,AGE:GT60,age,all,2026-07-31,M,7.994091511,nyfed_sce_monthl
 sce_miss_payment_prob,AGE:GT60,age,all,2026-08-31,M,8.998208046,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:GT60,age,all,2026-09-30,M,7.615094662,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,AGE:GT60,age,all,2026-10-31,M,10.0272789,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,AGE:GT60,age,all,2026-11-30,M,7.748896599,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,AGE:LT40,age,all,2013-06-30,M,20.20101738,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:LT40,age,all,2013-07-31,M,23.2342186,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:LT40,age,all,2013-08-31,M,21.62766457,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96234,6 +96263,7 @@ sce_miss_payment_prob,AGE:LT40,age,all,2026-07-31,M,16.49045372,nyfed_sce_monthl
 sce_miss_payment_prob,AGE:LT40,age,all,2026-08-31,M,17.16339874,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,AGE:LT40,age,all,2026-09-30,M,17.47855186,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,AGE:LT40,age,all,2026-10-31,M,16.91043091,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,AGE:LT40,age,all,2026-11-30,M,17.51239967,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2013-06-30,M,6.86605978,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2013-07-31,M,7.149590015,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2013-08-31,M,8.440280914,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96395,6 +96425,7 @@ sce_miss_payment_prob,EDU:BA_PLUS,education,all,2026-07-31,M,7.886033058,nyfed_s
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2026-08-31,M,9.251158714,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2026-09-30,M,8.918877602,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,EDU:BA_PLUS,education,all,2026-10-31,M,9.633405685,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,EDU:BA_PLUS,education,all,2026-11-30,M,8.916307449,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2013-06-30,M,18.29081345,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2013-07-31,M,19.13021088,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2013-08-31,M,18.36823463,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96556,6 +96587,7 @@ sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2026-07-31,M,15.5422945,nyfed
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2026-08-31,M,16.03534698,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2026-09-30,M,14.9265213,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2026-10-31,M,17.9407959,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,EDU:HS_OR_LESS,education,all,2026-11-30,M,15.84062672,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2013-06-30,M,13.80832195,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2013-07-31,M,16.23590088,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2013-08-31,M,17.58864021,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96717,6 +96749,7 @@ sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2026-07-31,M,13.91923428,ny
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2026-08-31,M,15.59727669,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2026-09-30,M,13.80856037,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2026-10-31,M,15.02539635,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,EDU:SOME_COLLEGE,education,all,2026-11-30,M,13.52439499,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,INCOME:50-100K,income,all,2013-06-30,M,11.59247684,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:50-100K,income,all,2013-07-31,M,10.48505783,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:50-100K,income,all,2013-08-31,M,10.55698299,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -96878,6 +96911,7 @@ sce_miss_payment_prob,INCOME:50-100K,income,all,2026-07-31,M,13.76008606,nyfed_s
 sce_miss_payment_prob,INCOME:50-100K,income,all,2026-08-31,M,14.53507805,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:50-100K,income,all,2026-09-30,M,11.69519424,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,INCOME:50-100K,income,all,2026-10-31,M,14.62219143,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,INCOME:50-100K,income,all,2026-11-30,M,13.20521927,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,INCOME:GT100K,income,all,2013-06-30,M,8.921136856,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:GT100K,income,all,2013-07-31,M,6.476077557,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:GT100K,income,all,2013-08-31,M,7.617527485,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97039,6 +97073,7 @@ sce_miss_payment_prob,INCOME:GT100K,income,all,2026-07-31,M,6.973748684,nyfed_sc
 sce_miss_payment_prob,INCOME:GT100K,income,all,2026-08-31,M,8.60831356,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:GT100K,income,all,2026-09-30,M,8.276474953,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,INCOME:GT100K,income,all,2026-10-31,M,8.257694244,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,INCOME:GT100K,income,all,2026-11-30,M,7.750303268,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,INCOME:LT50K,income,all,2013-06-30,M,16.72515297,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:LT50K,income,all,2013-07-31,M,20.88097572,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:LT50K,income,all,2013-08-31,M,21.40190125,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97200,6 +97235,7 @@ sce_miss_payment_prob,INCOME:LT50K,income,all,2026-07-31,M,16.51950645,nyfed_sce
 sce_miss_payment_prob,INCOME:LT50K,income,all,2026-08-31,M,17.61099625,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,INCOME:LT50K,income,all,2026-09-30,M,17.41291046,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,INCOME:LT50K,income,all,2026-10-31,M,20.07410622,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,INCOME:LT50K,income,all,2026-11-30,M,17.90350723,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2013-06-30,M,10.34029961,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2013-07-31,M,11.74882126,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2013-08-31,M,13.17369461,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97361,6 +97397,7 @@ sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2026-07-31,M,9.446863174,nyfed_
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2026-08-31,M,10.26282883,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2026-09-30,M,10.77715206,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2026-10-31,M,11.3287096,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,NUMERACY:HIGH,numeracy,all,2026-11-30,M,11.41681957,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2013-06-30,M,18.8335743,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2013-07-31,M,20.20038986,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2013-08-31,M,18.84925079,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97522,6 +97559,7 @@ sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2026-07-31,M,16.71000862,nyfed_s
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2026-08-31,M,18.47240448,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2026-09-30,M,14.88050652,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2026-10-31,M,17.91116714,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,NUMERACY:LOW,numeracy,all,2026-11-30,M,14.41869068,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2013-06-30,M,14.44917965,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2013-07-31,M,13.75883102,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2013-08-31,M,14.87160969,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97683,6 +97721,7 @@ sce_miss_payment_prob,REGION:MIDWEST,region,all,2026-07-31,M,12.84977627,nyfed_s
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2026-08-31,M,13.31742668,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2026-09-30,M,12.87609005,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,REGION:MIDWEST,region,all,2026-10-31,M,11.7994442,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,REGION:MIDWEST,region,all,2026-11-30,M,9.817192078,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2013-06-30,M,10.84742069,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2013-07-31,M,11.60220432,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2013-08-31,M,10.08158493,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -97844,6 +97883,7 @@ sce_miss_payment_prob,REGION:NORTHEAST,region,all,2026-07-31,M,11.33689976,nyfed
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2026-08-31,M,11.42964745,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2026-09-30,M,11.53198433,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,REGION:NORTHEAST,region,all,2026-10-31,M,14.01476383,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,REGION:NORTHEAST,region,all,2026-11-30,M,11.54276562,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,REGION:SOUTH,region,all,2013-06-30,M,12.27033043,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:SOUTH,region,all,2013-07-31,M,14.61300468,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:SOUTH,region,all,2013-08-31,M,16.29345322,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -98005,6 +98045,7 @@ sce_miss_payment_prob,REGION:SOUTH,region,all,2026-07-31,M,13.23115063,nyfed_sce
 sce_miss_payment_prob,REGION:SOUTH,region,all,2026-08-31,M,13.44772053,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:SOUTH,region,all,2026-09-30,M,12.60319901,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,REGION:SOUTH,region,all,2026-10-31,M,15.19162464,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,REGION:SOUTH,region,all,2026-11-30,M,14.82825375,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,REGION:WEST,region,all,2013-06-30,M,16.43576431,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:WEST,region,all,2013-07-31,M,18.19392204,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:WEST,region,all,2013-08-31,M,17.94859505,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -98166,6 +98207,7 @@ sce_miss_payment_prob,REGION:WEST,region,all,2026-07-31,M,9.608000755,nyfed_sce_
 sce_miss_payment_prob,REGION:WEST,region,all,2026-08-31,M,13.82312107,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,REGION:WEST,region,all,2026-09-30,M,11.36837387,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,REGION:WEST,region,all,2026-10-31,M,13.01226044,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,REGION:WEST,region,all,2026-11-30,M,11.44249535,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2013-06-30,M,13.4080143,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2013-07-31,M,14.67493057,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2013-08-31,M,15.23039246,nyfed_sce_monthly,2026-09-08T19:12:51Z
@@ -98327,6 +98369,7 @@ sce_miss_payment_prob,SCE_ALL,aggregate,all,2026-07-31,M,12.00312138,nyfed_sce_m
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2026-08-31,M,13.15795612,nyfed_sce_monthly,2026-09-08T19:12:51Z
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2026-09-30,M,12.19591331,nyfed_sce_monthly,2026-10-08T01:46:47Z
 sce_miss_payment_prob,SCE_ALL,aggregate,all,2026-10-31,M,13.78107834,nyfed_sce_monthly,2026-11-09T19:26:12Z
+sce_miss_payment_prob,SCE_ALL,aggregate,all,2026-11-30,M,12.43136215,nyfed_sce_monthly,2026-12-08T07:34:19Z
 sce_observations,AGE:40-59,age,all,2013-10-31,T,592,nyfed_sce,2026-09-08T07:45:41Z
 sce_observations,AGE:40-59,age,all,2014-02-28,T,430,nyfed_sce,2026-09-08T07:45:41Z
 sce_observations,AGE:40-59,age,all,2014-06-30,T,425,nyfed_sce,2026-09-08T07:45:41Z

@@ -1410,11 +1410,49 @@ def test_method_and_cross_source_charts_disclose_sa_against_nsa(page):
     html, payload = page
     by_id = {c["id"]: c for c in payload["charts"]}
     assert "never compared across that line" not in html
-    assert "Five cross-source charts draw an unadjusted issuer, credit-union, call-report or Y-14 series" in html
+    assert "draw an unadjusted series beside a seasonally adjusted one from another source" in html
     assert by_id["issuer_monthly_nco"]["series"][-1]["label"] == "All commercial banks, quarterly (Fed, SA)"
     assert by_id["issuer_monthly_dq"]["series"][-1]["label"] == "All commercial banks, quarterly (Fed, SA)"
     assert "SA" in by_id["cct_below_prime_share"]["series"][0]["label"]
     assert "NSA" in by_id["cct_below_prime_share"]["series"][1]["label"]
+
+
+def test_method_lists_every_chart_that_mixes_sa_and_nsa_from_the_crosswalk(page, meta):
+    """REVIEW.md credit-A-6, residual found 2026-12-08. The method line read 'Five cross-source charts' and named
+    five, while seven charts drew a seasonally adjusted series beside an unadjusted one (the implied-rate chart and
+    card volume against retail sales had been labelled later and the count was never moved). The list is now built
+    from the `sa` flag of each drawn series in series.csv, so it is checked against the chart specs here: every
+    mixed chart is linked from the method section, the count printed is the count found, none of them mixes within
+    one source (the sentence before it promises that), and each adjusted line is labelled SA."""
+    from carddash.render import _key, mixed_sa_charts
+    from carddash.series import series_index
+
+    html, _ = page
+    idx = series_index(meta)
+    mixed = mixed_sa_charts(idx)
+    ids = {c["id"] for c in mixed}
+    # the seven on the page of 2026-12-08; a new mixed chart joins the list by itself and must pass the checks below
+    assert ids >= {"effective_rate", "cct_below_prime_share", "issuer_monthly_nco", "issuer_monthly_dq",
+                   "dq_triangulation", "credit_union_card_losses", "card_volume_vs_retail"}
+    # computed independently of mixed_sa_charts: a chart whose drawn series carry both flags
+    expected = set()
+    for panel in PANELS:
+        for spec in panel["charts"]:
+            flags = {bool(idx[_key(s)]["sa"]) for s in spec["series"] if _key(s) in idx}
+            if flags == {True, False}:
+                expected.add(spec["id"])
+                for s in spec["series"]:
+                    if _key(s) in idx and bool(idx[_key(s)]["sa"]):
+                        assert re.search(r"(?<![A-Za-z])SA(?![A-Za-z])", s["label"]), (spec["id"], s["label"])
+    assert ids == expected
+
+    method = html[html.index('<h2 id="method">'):html.index('<h2 id="notices">')]
+    assert "Five cross-source charts" not in method
+    assert f"{len(mixed)} charts draw an unadjusted series beside a seasonally adjusted one from another source" in method
+    for c in mixed:
+        assert f'<a href="#{c["id"]}">' in method, c["id"]
+        assert f'id="{c["id"]}"' in html  # the link lands on a chart that is on the page
+        assert len(c["sources"]) > 1, f"{c['id']} mixes SA and NSA inside one source"
 
 
 def test_every_view_derived_series_carries_its_own_about_note_not_an_inputs_note(page):

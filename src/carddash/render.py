@@ -1738,6 +1738,22 @@ def _key(s: dict) -> tuple:
     return (s["metric"], s["entity"], s["tier"], s["period_type"], s["source"])
 
 
+def mixed_sa_charts(meta_idx: dict) -> list[dict]:
+    """The charts that draw a seasonally adjusted series beside an unadjusted one, by the `sa` flag of each drawn
+    series in crosswalks/series.csv.
+
+    The method section lists them from here (REVIEW.md credit-A-6). It first promised SA and NSA were never
+    compared, then named five charts by hand while seven mixed the two: the count went stale the day two more
+    charts were labelled. A list computed from the chart specs cannot fall behind them."""
+    out = []
+    for panel in PANELS:
+        for spec in panel["charts"]:
+            drawn = [meta_idx[_key(s)] for s in spec["series"] if _key(s) in meta_idx]
+            if len({bool(m["sa"]) for m in drawn}) > 1:
+                out.append({"id": spec["id"], "title": spec["title"], "sources": sorted({str(m["source"]) for m in drawn})})
+    return out
+
+
 # Derived view fields never pass the loader's per-series vmin/vmax: that validates facts as they load, and
 # these are computed in SQL afterwards, so nothing checked them at all. The failure mode is always a
 # denominator that collapses. v_fdic_rates divided a real quarter of Bank of America charge-offs by the
@@ -2915,6 +2931,7 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
         run=run,
         revisions=_run_revisions(revisions, meta_idx, run),
         new_periods=_new_periods(facts, run),
+        mixed_sa=mixed_sa_charts(meta_idx),
         has_revisions_csv=paths.revisions_csv.exists(),
         sources=[SOURCE_LABELS[s] for s in SOURCE_LABELS if s in health],
         notices=page_notices(shown, years),

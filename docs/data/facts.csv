@@ -70790,6 +70790,7 @@ issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2026-07-31,M,4.2,issuer_8k,202
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2026-08-31,M,4.2,issuer_8k,2026-09-15T00:30:02Z
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2026-09-30,M,4.3,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2026-10-31,M,4.4,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2026-11-30,M,4.5,issuer_8k,2026-12-09T06:36:55Z
 issuer_card_loans_avg,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-02-28,M,108.7,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_loans_avg,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-03-31,M,109.1,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_loans_avg,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-04-30,M,111.1,issuer_8k,2026-09-11T23:59:04Z
@@ -71063,6 +71064,7 @@ issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2026-07-31,M,101.9,issuer_8k,2
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2026-08-31,M,102.3,issuer_8k,2026-09-15T00:30:02Z
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2026-09-30,M,102.7,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2026-10-31,M,103,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2026-11-30,M,103.8,issuer_8k,2026-12-09T06:36:55Z
 issuer_card_loans_eop,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-02-28,M,107.4,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_loans_eop,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-03-31,M,110.8,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_loans_eop,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-04-30,M,111.4,issuer_8k,2026-09-11T23:59:04Z
@@ -71336,6 +71338,7 @@ issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2026-07-31,M,102.6,issuer_8k,2
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2026-08-31,M,103,issuer_8k,2026-09-15T00:30:02Z
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2026-09-30,M,103.3,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2026-10-31,M,103.7,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2026-11-30,M,105.6,issuer_8k,2026-12-09T06:36:55Z
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2022-07-31,M,16.885,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2022-08-31,M,16.95,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2022-09-30,M,17.029,issuer_8k,2026-09-11T19:53:50Z
@@ -71770,6 +71773,7 @@ issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2026-07-31,M,4.7,issuer_8k,2026
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2026-08-31,M,4.9,issuer_8k,2026-09-15T00:30:02Z
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2026-09-30,M,4.7,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2026-10-31,M,4.4,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2026-11-30,M,5.7,issuer_8k,2026-12-09T06:36:55Z
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2021-03-31,M,3.8,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2021-04-30,M,3.7,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2021-05-31,M,3.7,issuer_8k,2026-09-11T19:53:50Z
@@ -71838,6 +71842,7 @@ issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2026-07-31,M,4.9,issuer_8k,
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2026-08-31,M,4.9,issuer_8k,2026-09-15T00:30:02Z
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2026-09-30,M,4.6,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2026-10-31,M,4.6,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_nco_rate_adj,ISSUER:SYNCHRONY,issuer,all,2026-11-30,M,5.5,issuer_8k,2026-12-09T06:36:55Z
 mortgage_dq_rate_sa,COMBANKS_ALL,aggregate,all,1991-03-31,Q,3.1,fred,2026-09-11T05:03:24Z
 mortgage_dq_rate_sa,COMBANKS_ALL,aggregate,all,1991-06-30,Q,3.17,fred,2026-09-11T05:03:24Z
 mortgage_dq_rate_sa,COMBANKS_ALL,aggregate,all,1991-09-30,Q,3.22,fred,2026-09-11T05:03:24Z

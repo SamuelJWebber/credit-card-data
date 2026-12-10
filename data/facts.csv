@@ -70436,6 +70436,7 @@ issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,0.876,iss
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,0.885,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,0.923,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,0.939,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,0.945,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,2.265,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,2.04,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,1.746,issuer_8k,2026-09-11T19:53:50Z
@@ -70641,7 +70642,7 @@ issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-07-31,M,5.82,issuer
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-08-31,M,5.84,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-09-30,M,6.04,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-10-31,M,6.05,issuer_8k,2026-11-11T01:51:15Z
-issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-11-30,M,6,issuer_8k,2026-09-11T19:53:50Z
+issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-11-30,M,5.95,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-12-31,M,5.8,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-01-31,M,5.9,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-02-28,M,5.8,issuer_8k,2026-09-11T19:53:50Z
@@ -70653,6 +70654,7 @@ issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,5.35,issuer
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,5.36,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,5.57,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,5.64,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_dq30_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,5.53,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,2.45,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,2.24,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,1.92,issuer_8k,2026-09-11T19:53:50Z
@@ -70927,6 +70929,7 @@ issuer_card_loans_avg,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,18.449,issu
 issuer_card_loans_avg,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,18.588,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_loans_avg,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,18.74,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_loans_avg,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,18.846,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_loans_avg,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,19.054,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,92.411,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,90.671,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,89.944,issuer_8k,2026-09-11T19:53:50Z
@@ -71201,6 +71204,7 @@ issuer_card_loans_eop,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,18.543,issu
 issuer_card_loans_eop,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,18.73,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_loans_eop,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,18.85,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_loans_eop,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,18.961,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_loans_eop,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,19.42,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,92.621,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,91.099,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,90.881,issuer_8k,2026-09-11T19:53:50Z
@@ -71391,6 +71395,7 @@ issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,1
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,16.512,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,16.584,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,16.665,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_loans_eop_principal,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,17.091,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2023-07-31,M,0.108,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2023-08-31,M,0.099,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2023-09-30,M,0.098,issuer_8k,2026-09-11T19:55:06Z
@@ -71431,6 +71436,7 @@ issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,0.106,issu
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,0.101,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,0.092,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,0.107,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_nco_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,0.104,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,0.204,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,0.182,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,0.18,issuer_8k,2026-09-11T19:53:50Z
@@ -71624,7 +71630,7 @@ issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-07-31,M,7.63,issuer_
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-08-31,M,7.57,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-09-30,M,6.9,issuer_8k,2026-09-11T19:55:06Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-10-31,M,7.5,issuer_8k,2026-09-11T19:53:50Z
-issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-11-30,M,7.4,issuer_8k,2026-09-11T19:53:50Z
+issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-11-30,M,7.43,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2025-12-31,M,7.4,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-01-31,M,7.1,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-02-28,M,7.7,issuer_8k,2026-09-11T19:53:50Z
@@ -71636,6 +71642,7 @@ issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-07-31,M,6.8,issuer_8
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-08-31,M,6.4,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-09-30,M,5.99,issuer_8k,2026-10-23T00:34:31Z
 issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-10-31,M,6.69,issuer_8k,2026-11-11T01:51:15Z
+issuer_card_nco_rate,ISSUER:BREAD_FINANCIAL,issuer,all,2026-11-30,M,6.66,issuer_8k,2026-12-10T10:20:23Z
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-02-28,M,2.66,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-03-31,M,2.41,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2021-04-30,M,2.4,issuer_8k,2026-09-11T19:53:50Z

@@ -3797,6 +3797,7 @@ card_apr_advertised,BANKRATE_SURVEY,aggregate,all,2026-11-11,W,19.75,fred,2026-1
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,2026-11-18,W,19.76,fred,2026-11-20T03:00:42Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,2026-11-25,W,19.78,fred,2026-11-27T04:04:43Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,2026-12-02,W,19.77,fred,2026-12-03T21:30:44Z
+card_apr_advertised,BANKRATE_SURVEY,aggregate,all,2026-12-09,W,19.77,fred,2026-12-11T11:33:27Z
 card_apr_all_accounts,COMBANKS_ALL,aggregate,all,1994-12-31,Q,15.69,fred,2026-09-07T17:34:59Z
 card_apr_all_accounts,COMBANKS_ALL,aggregate,all,1995-03-31,Q,16.1,fred,2026-09-07T17:34:59Z
 card_apr_all_accounts,COMBANKS_ALL,aggregate,all,1995-06-30,Q,16.14,fred,2026-09-07T17:34:59Z
@@ -16401,7 +16402,8 @@ continuing_claims_sa,US_ECONOMY,aggregate,all,2026-10-24,W,1717,fred,2026-11-13T
 continuing_claims_sa,US_ECONOMY,aggregate,all,2026-10-31,W,1693,fred,2026-11-20T03:00:42Z
 continuing_claims_sa,US_ECONOMY,aggregate,all,2026-11-07,W,1792,fred,2026-11-26T04:07:16Z
 continuing_claims_sa,US_ECONOMY,aggregate,all,2026-11-14,W,1686,fred,2026-12-03T21:30:44Z
-continuing_claims_sa,US_ECONOMY,aggregate,all,2026-11-21,W,1730,fred,2026-12-03T21:30:44Z
+continuing_claims_sa,US_ECONOMY,aggregate,all,2026-11-21,W,1712,fred,2026-12-11T11:33:27Z
+continuing_claims_sa,US_ECONOMY,aggregate,all,2026-11-28,W,1661,fred,2026-12-11T11:33:27Z
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,1947-01-31,M,21.48,fred,2026-09-08T07:30:11Z
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,1947-02-28,M,21.62,fred,2026-09-08T07:30:11Z
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,1947-03-31,M,22,fred,2026-09-08T07:30:11Z
@@ -17359,6 +17361,7 @@ cpi_all_urban_sa,US_ECONOMY,aggregate,all,2026-07-31,M,332.813,fred,2026-09-08T0
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,2026-08-31,M,334.131,fred,2026-09-11T17:03:40Z
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,2026-09-30,M,336.298,fred,2026-10-15T00:26:35Z
 cpi_all_urban_sa,US_ECONOMY,aggregate,all,2026-10-31,M,337.476,fred,2026-11-11T01:51:15Z
+cpi_all_urban_sa,US_ECONOMY,aggregate,all,2026-11-30,M,337.196,fred,2026-12-11T11:33:27Z
 debt_service_ratio_consumer,US_HOUSEHOLDS,aggregate,all,2005-03-31,Q,7.303833,fred,2026-09-08T07:30:11Z
 debt_service_ratio_consumer,US_HOUSEHOLDS,aggregate,all,2005-06-30,Q,7.239296,fred,2026-09-08T07:30:11Z
 debt_service_ratio_consumer,US_HOUSEHOLDS,aggregate,all,2005-09-30,Q,7.258264,fred,2026-09-08T07:30:11Z
@@ -70384,6 +70387,7 @@ initial_claims_sa,US_ECONOMY,aggregate,all,2026-11-07,W,202,fred,2026-11-20T03:0
 initial_claims_sa,US_ECONOMY,aggregate,all,2026-11-14,W,202,fred,2026-11-26T04:07:16Z
 initial_claims_sa,US_ECONOMY,aggregate,all,2026-11-21,W,191,fred,2026-12-03T21:30:44Z
 initial_claims_sa,US_ECONOMY,aggregate,all,2026-11-28,W,181,fred,2026-12-03T21:30:44Z
+initial_claims_sa,US_ECONOMY,aggregate,all,2026-12-05,W,193,fred,2026-12-11T11:33:27Z
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2022-07-31,M,0.81,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2022-08-31,M,0.9,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_amount,ISSUER:BREAD_FINANCIAL,issuer,all,2022-09-30,M,0.97,issuer_8k,2026-09-11T19:53:50Z

@@ -1,4 +1,4 @@
-US credit card data, latest readings (2026-12-11)
+US credit card data, latest readings (2026-12-12)
 
 - Revolving consumer credit, all lenders (Fed G.19, SA): $1,361bn in Oct 2026, +3.4% on the year
 - Card balances on credit reports (NY Fed): $1,285bn in 2026 Q3, +4.2% on the year, highest on record in dollars (since 2003 Q1)

@@ -2220,33 +2220,35 @@ bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-03,W,1084.6136,fred,2026-1
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-10,W,1086.9585,fred,2026-10-03T01:04:46Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-17,W,1086.77,fred,2026-10-03T01:04:46Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-24,W,1087.8093,fred,2026-10-03T01:04:46Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-30,M,1086.8581,fred,2026-11-21T03:07:11Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-01,W,1086.8561,fred,2026-11-21T03:07:11Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-06-30,M,1086.8583,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-01,W,1086.8571,fred,2026-12-12T11:49:36Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-08,W,1090.2545,fred,2026-11-21T03:07:11Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-15,W,1088.4971,fred,2026-11-21T03:07:11Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-22,W,1087.673,fred,2026-11-21T03:07:11Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-29,W,1089.9003,fred,2026-11-21T03:07:11Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-31,M,1088.9725,fred,2026-11-21T03:07:11Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-07-31,M,1088.9726,fred,2026-12-12T11:49:36Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-08-05,W,1088.509,fred,2026-11-14T02:13:33Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-08-12,W,1090.2243,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-08-19,W,1093.4614,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-08-26,W,1092.4631,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-08-31,M,1090.5569,fred,2026-11-28T03:52:10Z
 bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-02,W,1086.3355,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-09,W,1095.528,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-16,W,1096.7057,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-23,W,1097.8719,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,M,1096.9833,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,W,1100.8699,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-07,W,1099.2479,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-14,W,1099.8091,fred,2026-11-28T03:52:10Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-21,W,1100.5804,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-28,W,1099.1529,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-31,M,1099.8411,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-04,W,1101.1808,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-11,W,1100.3103,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-18,W,1104.2772,fred,2026-12-05T03:33:23Z
-bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-25,W,1104.5497,fred,2026-12-05T03:33:23Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-09,W,1095.535,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-16,W,1096.7188,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-23,W,1097.891,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,M,1096.998,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-09-30,W,1100.8938,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-07,W,1099.2791,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-14,W,1099.8342,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-21,W,1100.5995,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-28,W,1099.1648,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-10-31,M,1099.8613,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-04,W,1101.1858,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-11,W,1100.3143,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-18,W,1104.2802,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-25,W,1104.5478,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-11-30,M,1102.8006,fred,2026-12-12T11:49:36Z
+bank_card_loans_sa,COMBANKS_ALL,aggregate,all,2026-12-02,W,1103.0558,fred,2026-12-12T11:49:36Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-03-26,W,16.23,fred,2026-09-08T07:30:11Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-04-02,W,16.23,fred,2026-09-08T07:30:11Z
 card_apr_advertised,BANKRATE_SURVEY,aggregate,all,1997-04-09,W,16.23,fred,2026-09-08T07:30:11Z
@@ -72182,6 +72184,7 @@ ncua_card_charge_offs_ytd,NCUA:AMERICA_FIRST,credit_union,all,2025-09-30,Q,0.037
 ncua_card_charge_offs_ytd,NCUA:AMERICA_FIRST,credit_union,all,2025-12-31,Q,0.050651108,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-03-31,Q,0.013304673,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-06-30,Q,0.025755661,ncua,2026-09-15T00:30:02Z
+ncua_card_charge_offs_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-09-30,Q,0.034590544,ncua,2026-12-12T11:49:36Z
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2016-03-31,Q,0.003897818,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2016-06-30,Q,0.008148811,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2016-09-30,Q,0.012042012,ncua,2026-09-10T21:54:11Z
@@ -72224,6 +72227,7 @@ ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2025-09-30,Q,0.06066588,ncu
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2025-12-31,Q,0.081821747,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2026-03-31,Q,0.021425102,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2026-06-30,Q,0.04039182,ncua,2026-09-15T00:30:02Z
+ncua_card_charge_offs_ytd,NCUA:BECU,credit_union,all,2026-09-30,Q,0.059825584,ncua,2026-12-12T11:49:36Z
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-03-31,Q,0.112763392,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-06-30,Q,0.231607474,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-09-30,Q,0.340981875,ncua,2026-09-10T21:54:11Z
@@ -72266,6 +72270,7 @@ ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2025-09-30,Q,1.7772
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2025-12-31,Q,2.380858942,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-03-31,Q,0.646143961,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-06-30,Q,1.275002652,ncua,2026-09-15T00:30:02Z
+ncua_card_charge_offs_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-09-30,Q,1.839836859,ncua,2026-12-12T11:49:36Z
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2016-03-31,Q,0.011029902,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2016-06-30,Q,0.022509036,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2016-09-30,Q,0.034825701,ncua,2026-09-10T21:54:11Z
@@ -72308,6 +72313,7 @@ ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2025-09-30,Q,0.167828985,
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2025-12-31,Q,0.213911682,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2026-03-31,Q,0.042109396,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2026-06-30,Q,0.082748307,ncua,2026-09-15T00:30:02Z
+ncua_card_charge_offs_ytd,NCUA:PENFED,credit_union,all,2026-09-30,Q,0.11835028,ncua,2026-12-12T11:49:36Z
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2016-03-31,Q,0.312357745,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2016-06-30,Q,0.625976002,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2016-09-30,Q,0.940221303,ncua,2026-09-10T21:54:11Z
@@ -72350,6 +72356,7 @@ ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2025-09-30,Q,3.612308469,ncua,
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2025-12-31,Q,4.85144158,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2026-03-31,Q,1.30013453,ncua,2026-09-10T21:54:11Z
 ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2026-06-30,Q,2.542736888,ncua,2026-09-15T00:30:02Z
+ncua_card_charge_offs_ytd,NCUA_FICU,aggregate,all,2026-09-30,Q,3.718589502,ncua,2026-12-12T11:49:36Z
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2016-03-31,Q,0.001966935,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2016-06-30,Q,0.001979237,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2016-09-30,Q,0.001976633,ncua,2026-09-10T21:54:11Z
@@ -72392,6 +72399,7 @@ ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2025-09-30,Q,0.0
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2025-12-31,Q,0.01620493,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2026-03-31,Q,0.014275358,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2026-06-30,Q,0.015995057,ncua,2026-09-15T00:30:02Z
+ncua_card_delinquent_60plus,NCUA:AMERICA_FIRST,credit_union,all,2026-09-30,Q,0.019845233,ncua,2026-12-12T11:49:36Z
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2016-03-31,Q,0.001576893,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2016-06-30,Q,0.001571703,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2016-09-30,Q,0.002281603,ncua,2026-09-10T21:54:11Z
@@ -72434,6 +72442,7 @@ ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2025-09-30,Q,0.024662737,
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2025-12-31,Q,0.026672265,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2026-03-31,Q,0.024835908,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2026-06-30,Q,0.023006826,ncua,2026-09-15T00:30:02Z
+ncua_card_delinquent_60plus,NCUA:BECU,credit_union,all,2026-09-30,Q,0.023956754,ncua,2026-12-12T11:49:36Z
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2016-03-31,Q,0.154090845,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2016-06-30,Q,0.151030594,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2016-09-30,Q,0.181603204,ncua,2026-09-10T21:54:11Z
@@ -72476,6 +72485,7 @@ ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2025-09-30,Q,0.83
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2025-12-31,Q,0.910383108,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2026-03-31,Q,0.855466548,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2026-06-30,Q,0.779815169,ncua,2026-09-15T00:30:02Z
+ncua_card_delinquent_60plus,NCUA:NAVY_FEDERAL,credit_union,all,2026-09-30,Q,0.865978065,ncua,2026-12-12T11:49:36Z
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2016-03-31,Q,0.021295311,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2016-06-30,Q,0.022569569,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2016-09-30,Q,0.025665185,ncua,2026-09-10T21:54:11Z
@@ -72518,6 +72528,7 @@ ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2025-09-30,Q,0.05510099
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2025-12-31,Q,0.054010136,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2026-03-31,Q,0.049038834,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2026-06-30,Q,0.041946902,ncua,2026-09-15T00:30:02Z
+ncua_card_delinquent_60plus,NCUA:PENFED,credit_union,all,2026-09-30,Q,0.040829034,ncua,2026-12-12T11:49:36Z
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2016-03-31,Q,0.452872659,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2016-06-30,Q,0.458126763,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2016-09-30,Q,0.524846496,ncua,2026-09-10T21:54:11Z
@@ -72560,6 +72571,7 @@ ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2025-09-30,Q,1.750748397,ncu
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2025-12-31,Q,1.888403828,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2026-03-31,Q,1.752691823,ncua,2026-09-10T21:54:11Z
 ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2026-06-30,Q,1.668239509,ncua,2026-09-15T00:30:02Z
+ncua_card_delinquent_60plus,NCUA_FICU,aggregate,all,2026-09-30,Q,1.813509259,ncua,2026-12-12T11:49:36Z
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2016-03-31,Q,0.441674737,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2016-06-30,Q,0.452366161,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2016-09-30,Q,0.460398005,ncua,2026-09-10T21:54:11Z
@@ -72602,6 +72614,7 @@ ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2025-09-30,Q,0.999865806,ncu
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2025-12-31,Q,1.031307178,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2026-03-31,Q,0.992304746,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2026-06-30,Q,1.016215533,ncua,2026-09-15T00:30:02Z
+ncua_card_loans,NCUA:AMERICA_FIRST,credit_union,all,2026-09-30,Q,1.045378655,ncua,2026-12-12T11:49:36Z
 ncua_card_loans,NCUA:BECU,credit_union,all,2016-03-31,Q,0.876380971,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:BECU,credit_union,all,2016-06-30,Q,0.902893846,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:BECU,credit_union,all,2016-09-30,Q,0.920975175,ncua,2026-09-10T21:54:11Z
@@ -72644,6 +72657,7 @@ ncua_card_loans,NCUA:BECU,credit_union,all,2025-09-30,Q,1.668178144,ncua,2026-09
 ncua_card_loans,NCUA:BECU,credit_union,all,2025-12-31,Q,1.667976738,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:BECU,credit_union,all,2026-03-31,Q,1.64168818,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:BECU,credit_union,all,2026-06-30,Q,1.647167788,ncua,2026-09-15T00:30:02Z
+ncua_card_loans,NCUA:BECU,credit_union,all,2026-09-30,Q,1.6640174,ncua,2026-12-12T11:49:36Z
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2016-03-31,Q,10.72473723,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2016-06-30,Q,11.19128585,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2016-09-30,Q,11.65219948,ncua,2026-09-10T21:54:11Z
@@ -72686,6 +72700,7 @@ ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2025-09-30,Q,32.4081274,ncua,
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2025-12-31,Q,33.03885654,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2026-03-31,Q,32.68687748,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2026-06-30,Q,33.37623959,ncua,2026-09-15T00:30:02Z
+ncua_card_loans,NCUA:NAVY_FEDERAL,credit_union,all,2026-09-30,Q,34.00801999,ncua,2026-12-12T11:49:36Z
 ncua_card_loans,NCUA:PENFED,credit_union,all,2016-03-31,Q,1.581828623,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:PENFED,credit_union,all,2016-06-30,Q,1.60959976,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:PENFED,credit_union,all,2016-09-30,Q,1.635019058,ncua,2026-09-10T21:54:11Z
@@ -72728,6 +72743,7 @@ ncua_card_loans,NCUA:PENFED,credit_union,all,2025-09-30,Q,1.795943595,ncua,2026-
 ncua_card_loans,NCUA:PENFED,credit_union,all,2025-12-31,Q,1.796573381,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:PENFED,credit_union,all,2026-03-31,Q,1.701941785,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA:PENFED,credit_union,all,2026-06-30,Q,1.681234648,ncua,2026-09-15T00:30:02Z
+ncua_card_loans,NCUA:PENFED,credit_union,all,2026-09-30,Q,1.633073281,ncua,2026-12-12T11:49:36Z
 ncua_card_loans,NCUA_FICU,aggregate,all,2016-03-31,Q,47.85353569,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA_FICU,aggregate,all,2016-06-30,Q,49.08620178,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA_FICU,aggregate,all,2016-09-30,Q,50.22619376,ncua,2026-09-10T21:54:11Z
@@ -72770,6 +72786,7 @@ ncua_card_loans,NCUA_FICU,aggregate,all,2025-09-30,Q,85.98707577,ncua,2026-09-10
 ncua_card_loans,NCUA_FICU,aggregate,all,2025-12-31,Q,87.83094379,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA_FICU,aggregate,all,2026-03-31,Q,86.03858079,ncua,2026-09-10T21:54:11Z
 ncua_card_loans,NCUA_FICU,aggregate,all,2026-06-30,Q,87.20365885,ncua,2026-09-15T00:30:02Z
+ncua_card_loans,NCUA_FICU,aggregate,all,2026-09-30,Q,88.28390567,ncua,2026-12-12T11:49:36Z
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2016-03-31,Q,10.5,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2016-06-30,Q,10.5,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2016-09-30,Q,10.5,ncua,2026-09-10T21:54:11Z
@@ -72812,6 +72829,7 @@ ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2025-09-30,Q,15.24,ncua,2026-
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2025-12-31,Q,14.99,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2026-03-31,Q,14.99,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2026-06-30,Q,14.99,ncua,2026-09-15T00:30:02Z
+ncua_card_rate,NCUA:AMERICA_FIRST,credit_union,all,2026-09-30,Q,14.99,ncua,2026-12-12T11:49:36Z
 ncua_card_rate,NCUA:BECU,credit_union,all,2016-03-31,Q,9.15,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:BECU,credit_union,all,2016-06-30,Q,9.15,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:BECU,credit_union,all,2016-09-30,Q,9.15,ncua,2026-09-10T21:54:11Z
@@ -72854,6 +72872,7 @@ ncua_card_rate,NCUA:BECU,credit_union,all,2025-09-30,Q,13.24,ncua,2026-09-10T21:
 ncua_card_rate,NCUA:BECU,credit_union,all,2025-12-31,Q,12.99,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:BECU,credit_union,all,2026-03-31,Q,12.49,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:BECU,credit_union,all,2026-06-30,Q,12.49,ncua,2026-09-15T00:30:02Z
+ncua_card_rate,NCUA:BECU,credit_union,all,2026-09-30,Q,12.49,ncua,2026-12-12T11:49:36Z
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2016-03-31,Q,14.9,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2016-06-30,Q,14.9,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2016-09-30,Q,14.9,ncua,2026-09-10T21:54:11Z
@@ -72896,6 +72915,7 @@ ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2025-09-30,Q,18,ncua,2026-09-1
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2025-12-31,Q,18,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2026-03-31,Q,18,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2026-06-30,Q,18,ncua,2026-09-15T00:30:02Z
+ncua_card_rate,NCUA:NAVY_FEDERAL,credit_union,all,2026-09-30,Q,18,ncua,2026-12-12T11:49:36Z
 ncua_card_rate,NCUA:PENFED,credit_union,all,2016-03-31,Q,10.24,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:PENFED,credit_union,all,2016-06-30,Q,10.24,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:PENFED,credit_union,all,2016-09-30,Q,10.24,ncua,2026-09-10T21:54:11Z
@@ -72938,6 +72958,7 @@ ncua_card_rate,NCUA:PENFED,credit_union,all,2025-09-30,Q,17.99,ncua,2026-09-10T2
 ncua_card_rate,NCUA:PENFED,credit_union,all,2025-12-31,Q,17.99,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:PENFED,credit_union,all,2026-03-31,Q,17.99,ncua,2026-09-10T21:54:11Z
 ncua_card_rate,NCUA:PENFED,credit_union,all,2026-06-30,Q,17.99,ncua,2026-09-15T00:30:02Z
+ncua_card_rate,NCUA:PENFED,credit_union,all,2026-09-30,Q,17.99,ncua,2026-12-12T11:49:36Z
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2016-03-31,Q,0.000478888,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2016-06-30,Q,0.000961803,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2016-09-30,Q,0.001365679,ncua,2026-09-10T21:54:11Z
@@ -72980,6 +73001,7 @@ ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2025-09-30,Q,0.0048
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2025-12-31,Q,0.006566313,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-03-31,Q,0.002125999,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-06-30,Q,0.004223626,ncua,2026-09-15T00:30:02Z
+ncua_card_recoveries_ytd,NCUA:AMERICA_FIRST,credit_union,all,2026-09-30,Q,0.005967842,ncua,2026-12-12T11:49:36Z
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2016-03-31,Q,0.000877871,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2016-06-30,Q,0.001784549,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2016-09-30,Q,0.002674756,ncua,2026-09-10T21:54:11Z
@@ -73022,6 +73044,7 @@ ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2025-09-30,Q,0.005397419,ncu
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2025-12-31,Q,0.007268915,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2026-03-31,Q,0.00205213,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2026-06-30,Q,0.004670193,ncua,2026-09-15T00:30:02Z
+ncua_card_recoveries_ytd,NCUA:BECU,credit_union,all,2026-09-30,Q,0.007395036,ncua,2026-12-12T11:49:36Z
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-03-31,Q,0.006626274,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-06-30,Q,0.013465005,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2016-09-30,Q,0.020347112,ncua,2026-09-10T21:54:11Z
@@ -73064,6 +73087,7 @@ ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2025-09-30,Q,0.15712
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2025-12-31,Q,0.204928795,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-03-31,Q,0.059237763,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-06-30,Q,0.11945792,ncua,2026-09-15T00:30:02Z
+ncua_card_recoveries_ytd,NCUA:NAVY_FEDERAL,credit_union,all,2026-09-30,Q,0.224526606,ncua,2026-12-12T11:49:36Z
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2016-03-31,Q,0.00105361,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2016-06-30,Q,0.002069952,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2016-09-30,Q,0.003283993,ncua,2026-09-10T21:54:11Z
@@ -73106,6 +73130,7 @@ ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2025-09-30,Q,0.016525501,n
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2025-12-31,Q,0.020954445,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2026-03-31,Q,0.00438408,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2026-06-30,Q,0.008072001,ncua,2026-09-15T00:30:02Z
+ncua_card_recoveries_ytd,NCUA:PENFED,credit_union,all,2026-09-30,Q,0.012351512,ncua,2026-12-12T11:49:36Z
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2016-03-31,Q,0.045294713,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2016-06-30,Q,0.092176468,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2016-09-30,Q,0.136376685,ncua,2026-09-10T21:54:11Z
@@ -73148,6 +73173,7 @@ ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2025-09-30,Q,0.396115937,ncua,2
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2025-12-31,Q,0.524686806,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2026-03-31,Q,0.149198602,ncua,2026-09-10T21:54:11Z
 ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2026-06-30,Q,0.302705371,ncua,2026-09-15T00:30:02Z
+ncua_card_recoveries_ytd,NCUA_FICU,aggregate,all,2026-09-30,Q,0.502311871,ncua,2026-12-12T11:49:36Z
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,1943-01-31,M,6.57783,fred,2026-09-08T07:30:11Z
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,1943-02-28,M,6.46304,fred,2026-09-08T07:30:11Z
 nonrevolving_credit_sa,ALL_HOLDERS,aggregate,all,1943-03-31,M,6.23421,fred,2026-09-08T07:30:11Z

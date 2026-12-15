@@ -70512,6 +70512,7 @@ issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,9.014,issuer_
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,9.297,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,9.741,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,10.144,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_dq30_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,10.43,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_dq30_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-02-28,M,1.3,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_dq30_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-03-31,M,1.3,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_dq30_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-04-30,M,1.2,issuer_8k,2026-09-11T23:59:04Z
@@ -70730,6 +70731,7 @@ issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,3.48,issuer_8k,
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,3.57,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,3.74,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,3.87,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_dq30_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,3.94,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2021-03-31,M,2.8,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2021-04-30,M,2.4,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_dq30_rate,ISSUER:SYNCHRONY,issuer,all,2021-05-31,M,2.2,issuer_8k,2026-09-11T19:53:50Z
@@ -71005,6 +71007,7 @@ issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,256.704,issuer_
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,257.499,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,257.744,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,258.16,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_loans_avg,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,259.112,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2021-03-31,M,76.9,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2021-04-30,M,76.3,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_avg,ISSUER:SYNCHRONY,issuer,all,2021-05-31,M,76.6,issuer_8k,2026-09-11T19:53:50Z
@@ -71280,6 +71283,7 @@ issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,258.94,issuer_8
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,260.642,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,260.252,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,261.925,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_loans_eop,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,264.497,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2021-03-31,M,76.9,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2021-04-30,M,76.5,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_loans_eop,ISSUER:SYNCHRONY,issuer,all,2021-05-31,M,77.7,issuer_8k,2026-09-11T19:53:50Z
@@ -71512,6 +71516,7 @@ issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,0.881,issuer_8
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,0.892,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,0.787,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,0.865,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_nco_amount,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,1.001,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_nco_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-02-28,M,1.9,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_nco_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-03-31,M,2,issuer_8k,2026-09-11T23:59:04Z
 issuer_card_nco_rate,ISSUER:AMEX_US_CONSUMER,issuer,all,2026-04-30,M,2.1,issuer_8k,2026-09-11T23:59:04Z
@@ -71718,6 +71723,7 @@ issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-07-31,M,4.12,issuer_8k,2
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-08-31,M,4.16,issuer_8k,2026-09-16T00:09:34Z
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-09-30,M,3.66,issuer_8k,2026-10-21T00:33:30Z
 issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-10-31,M,4.02,issuer_8k,2026-11-17T04:27:36Z
+issuer_card_nco_rate,ISSUER:CAPITAL_ONE,issuer,all,2026-11-30,M,4.64,issuer_8k,2026-12-15T16:00:47Z
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2021-03-31,M,3.8,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2021-04-30,M,3.8,issuer_8k,2026-09-11T19:53:50Z
 issuer_card_nco_rate,ISSUER:SYNCHRONY,issuer,all,2021-05-31,M,3.7,issuer_8k,2026-09-11T19:53:50Z

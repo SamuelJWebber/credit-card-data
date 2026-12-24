@@ -20,6 +20,7 @@ Suggest them in the handoff instead. Definition of done for v1: five fetchers gr
     uv run carddash refresh         # fetch, validate, load, render everything
     uv run carddash refresh --source fred --no-render
     uv run carddash render          # rebuild docs/index.html from data/
+    uv run carddash answer          # print the first screen's answer from data/ and write it into README.md (no fetch)
     uv run carddash check           # every golden check against data/facts.csv
     uv run carddash health --fail-on-red
     uv run carddash issuers          # dim_issuer per charter and the unmatched-name report
@@ -86,6 +87,8 @@ Suggest them in the handoff instead. Definition of done for v1: five fetchers gr
 ## Storage
 - Committed: data/facts.csv, data/revisions.csv, data/health.json, data/raw/<source>/latest/*, docs/.
   Git history of facts.csv is the vintage log.
+- The block between the `answer:` markers in README.md is generated too (src/carddash/answer.py): render() writes it
+  and the workflow commits it with data/ and docs/. Never edit it by hand; after a change of wording run `carddash answer`.
 - Never commit a .duckdb file. DuckDB is rebuilt in memory from facts.csv each run.
 - Sub-grain raw tables (TCCP card products) live at data/raw/<source>/<table>.csv, written by the fetcher next to
   latest/, committed, and loaded into the DuckDB session by render._connect so views can use them. Their facts

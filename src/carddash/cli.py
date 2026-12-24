@@ -1,4 +1,4 @@
-"""Command line: carddash refresh | render | check | health."""
+"""Command line: carddash refresh | render | answer | check | health."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .answer import answer, write_readme
 from .alerts import ATTENTION_DAYS, needing_attention, stamp_status_since
 from .fetchers import FETCHERS
 from .golden import check_golden, load_golden
@@ -118,6 +119,17 @@ def cmd_refresh(paths: Paths, sources: list[str] | None, do_render: bool) -> int
     if do_render:
         out = render(paths)
         print(f"rendered {out}")
+    return 0
+
+
+def cmd_answer(paths: Paths) -> int:
+    """Print the first screen's question and answer from data/facts.csv and write them into README.md. Fetches
+    nothing and draws nothing, so it is the way to put the README right after a hand edit or a change of wording."""
+    a = answer(read_facts(paths.facts_csv), dt.datetime.now(dt.timezone.utc).date())
+    print("\n".join([a["question"], a["lead"]] + [f"- {x['label']}: {x['text']}." for x in a["lines"]]))
+    if not write_readme(paths.readme, a):
+        print("README.md has no answer block to write to", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -237,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--source", action="append", help="limit to one source (repeatable)")
     r.add_argument("--no-render", action="store_true")
     sub.add_parser("render", help="rebuild docs/index.html from data/")
+    sub.add_parser("answer", help="print the first screen's answer from data/ and write it into README.md")
     c = sub.add_parser("check", help="run the live golden checks against data/facts.csv")
     c.add_argument("--all", action="store_true", help="also list fixture-only entries; revised ones print as REVISED")
     sub.add_parser("issuers", help="print dim_issuer and the unmatched-name report")
@@ -255,6 +268,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "render":
         print(f"rendered {render(paths)}")
         return 0
+    if args.cmd == "answer":
+        return cmd_answer(paths)
     if args.cmd == "check":
         return cmd_check(paths, args.all)
     if args.cmd == "issuers":

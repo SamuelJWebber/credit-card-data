@@ -1,12 +1,13 @@
 # carddash handoff
 
-Rewritten **2026-11-28**. Read `CLAUDE.md` first for the rules, then this for what is true now.
+Rewritten **2026-12-23**. Read `CLAUDE.md` first for the rules, then this for what is true now.
 **Rewrite this file at the end of every session, never append.** Under 150 lines.
 
 ## State
 
 - The repo is `SamuelJWebber/credit-card-data` (public) and the site https://samueljwebber.github.io/credit-card-data/.
-- The November 28 scheduled run recorded 13 of 14 sources as `ok`. BEA has shown `golden_mismatch` since November 26. See the release audit below.
+- All 14 sources were `ok` in the scheduled run of 2026-12-23 02:07 UTC; BEA has been `ok` since 2026-11-29 (`data/health.json`).
+- **The first screen is generated (2026-12-23).** `src/carddash/answer.py` answers "Are Americans falling behind on their credit cards?" from three series. `render()` puts it on the page and in README.md, and the workflow now scans and commits README.md too. `tests/test_answer.py` compares the README with `docs/data/facts.csv`; if it fails, run `python -m uv run carddash answer` and commit README.md. Before pushing this change, rebase on `origin/main` and run that command, because the Tests step runs before the refresh.
 - **All non-thesis Fable review findings (`REVIEW.md`) are now fixed on `main`:**
   - `credit-B-1` (with `credit-A-12`) & `credit-A-3` (`autoescape=True`) — 2026-11-21.
   - `credit-B-3` (`" in dollars"` on dollar-level record flags), `credit-A-4` (six charge-off peaks since 1985), `credit-A-5` (FR 2835 vs FR 2835a), `credit-B-2` (NY Fed Aug 2026 charged-off caveat on all four stock delinquency views + state map), `credit-A-6` (SA vs NSA cross-source disclosures across all mixed charts including `effective_rate` and `card_volume_vs_retail`), `credit-B-9` (`VIEW_NOTES` covering every non-`facts` `(view, field)` including `v_offered_vs_paid.top25_spread_pct_pts`).
@@ -28,7 +29,7 @@ Rewritten **2026-11-28**. Read `CLAUDE.md` first for the rules, then this for wh
 
 ## Next, in order
 
-1. After this branch lands, verify the next scheduled run records BEA as `ok`. The next annual revision could change January as well.
+1. After the first-screen change lands, check that the next scheduled run commits README.md without error. (BEA, the previous item here, has been `ok` since 2026-11-29; the next annual revision could change January as well.)
 2. **Early December G.19 release:** run `python checks/verify_g19.py`; inspect diffs with `--provenance --dry-run` before approving `--rebase`.
 3. Optional: author a new dated thesis note superseding the 2026-09-11 note (`credit-B-5`, `B-6`, `B-7`).
 

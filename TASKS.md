@@ -3,6 +3,12 @@
 One bounded task per session. Each has a pass condition written before work starts.
 Status: `todo` | `doing` | `done YYYY-MM-DD` | `blocked (why)`.
 
+## First screen: one question and its answer (2026-12-23)
+
+- **Prepared 2026-12-23 on a local branch.** Pass condition: the page and README.md open on the same question and an
+  answer computed from facts; a test fails when the README's answer differs from the published data; every source's
+  terms are linked from the README; full tests green.
+
 ## BEA live validation after the October 2026 release
 
 - **Done 2026-11-28.** January DPI grew $217.808bn in both vintages, matching the November 25 workbook ($217.8bn). April is fixture-only. The October refresh regression reproduces all 33 revisions, all 45 live checks pass on the November 28 facts, and a BEA-only refresh on a local copy reports `ok`.

@@ -138,6 +138,13 @@ def page_notices(sources: Iterable[str], years: dict[str, int]) -> list[dict]:
     return out
 
 
+def no_notice_terms(sources: Iterable[str]) -> list[dict]:
+    """The sources shown that ask for no printed notice, with whose terms apply: the page names these too."""
+    wanted = set(sources)
+    return [{"source": s, "terms": n.terms, "terms_url": n.terms_url}
+            for s, n in NOTICES.items() if s in wanted and not n.text]
+
+
 def png_notices(sources: Iterable[str], years: dict[str, int]) -> list[str]:
     """The lines a PNG drawn from these sources adds to its caption, one per distinct text."""
     out: list[str] = []

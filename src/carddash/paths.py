@@ -30,6 +30,11 @@ class Paths:
         )
 
     @property
+    def readme(self) -> Path:
+        """Beside docs/, so a test that renders into a temp folder never touches the repository's own README."""
+        return self.docs.parent / "README.md"
+
+    @property
     def raw(self) -> Path:
         return self.data / "raw"
 

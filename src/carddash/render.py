@@ -19,12 +19,13 @@ import duckdb
 import pandas as pd
 from jinja2 import Environment, PackageLoader
 
+from .answer import answer, write_readme
 from .fetchers import tccp
 from .golden import check_golden, load_golden, number_text
 from .issuers import ISSUER_TYPES
 from .loader import RED, STATUS_RANK, read_facts, read_revisions
 from .notices import credit as notice_credit
-from .notices import page_notices, png_notices
+from .notices import no_notice_terms, page_notices, png_notices
 from .paths import Paths
 from .png import write_png
 from .redact import redact
@@ -37,8 +38,8 @@ SITE_URL = "https://samueljwebber.github.io/credit-card-data/"
 REPO_URL = "https://github.com/SamuelJWebber/credit-card-data"
 SITE_TITLE = "US credit card data"
 SITE_TAGLINE = (
-    "Balances, pricing, performance and borrower behavior from public sources, refreshed daily and checked against "
-    "the releases they come from."
+    "Balances, pricing, performance and borrower behavior from public sources, refreshed daily. Selected figures are "
+    "checked against the releases they come from."
 )
 PREVIEW_CHART = "revolving_level"  # the PNG that link previews (Open Graph, Twitter cards) show
 
@@ -2562,7 +2563,7 @@ def preview_description(items: list[dict], health_summary: dict) -> str:
     parts = [f"{h['label'].split(' (')[0]}: {h['text'].split(', ')[0]}" for h in items[:2]]
     lead = "; ".join(parts)
     n = health_summary.get("n", 0)
-    return (f"{lead}. " if lead else "") + f"{n} public sources, refreshed daily and checked against their release pages."
+    return (f"{lead}. " if lead else "") + f"{n} public sources, refreshed daily; selected figures checked against their release pages."
 
 
 def headlines_text(items: list[dict], generated_at: str, thesis: list[dict] | None = None) -> str:
@@ -2575,7 +2576,7 @@ def headlines_text(items: list[dict], generated_at: str, thesis: list[dict] | No
         for t in thesis:
             mark = "ok " if t["holds"] else ("BROKEN" if t["holds"] is False else "no data")
             lines.append(f"- [{mark}] {t['label']} -> {t['text']}")
-    lines += ["", f"Source: {SITE_URL} (public data, checked against the releases)"]
+    lines += ["", f"Source: {SITE_URL} (public data; selected figures checked against the releases)"]
     return "\n".join(lines) + "\n"
 
 
@@ -2858,6 +2859,7 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
     run = health_doc.get("generated_at")  # the stamp every row and revision of the latest refresh carries
     generated_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     latest = headlines(facts, today)
+    first = answer(facts, today)  # the question and answer on the first screen of the page and of the README
     browse = browse_payload(facts, meta_idx, today)
     payload = {
         "generated_at": generated_at,
@@ -2900,6 +2902,7 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
         site_url=SITE_URL,
         site_title=SITE_TITLE,
         tagline=SITE_TAGLINE,
+        answer=first,
         description=preview_description(latest, summary),
         preview_image=f"{SITE_URL}img/{PREVIEW_CHART}.png",
         thesis_href=thesis_href,
@@ -2918,6 +2921,7 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
         has_revisions_csv=paths.revisions_csv.exists(),
         sources=[SOURCE_LABELS[s] for s in SOURCE_LABELS if s in health],
         notices=page_notices(shown, years),
+        no_notice=[{**n, "source": short_name(n["source"])} for n in no_notice_terms(shown)],
         default_years=DEFAULT_YEARS,
         benchmark_label=BENCHMARK_LABEL,
         n_facts=len(facts),
@@ -2939,6 +2943,9 @@ def render(paths: Paths, today: dt.date | None = None) -> Path:
     (paths.docs / "data").mkdir(exist_ok=True)
     if paths.facts_csv.exists():
         shutil.copyfile(paths.facts_csv, paths.docs / "data" / "facts.csv")
+        # straight after the copy, so a render that dies later leaves the README agreeing with the data beside the
+        # page; tests/test_answer.py compares those two and must not lock the nightly out of its own repair
+        write_readme(paths.readme, first)
     if paths.revisions_csv.exists():
         shutil.copyfile(paths.revisions_csv, paths.docs / "data" / "revisions.csv")
     for chart in payload["charts"]:  # every chart, so any of them can be pasted into a post

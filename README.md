@@ -30,6 +30,8 @@ sources, rebuilt every night. The answer above is rewritten by the same job.
 - It counts dollars, not people: a few large late balances weigh as much as many small ones.
 - The three measures are not independent, and two come from the same credit reports. The count of measures is a
   summary, not a statistical test. All three are always listed, whichever way they point.
+- The three measures were chosen on 2026-12-23, with their values already known, not fixed in advance. The page also
+  has the flow into 30+ days late, lateness at the largest banks and by age, and what banks write off.
 - "Before the pandemic" is the average of the 20 quarters from 2015 to 2019, the same benchmark the page's charts use.
   Card lateness was already rising in those years, so the end of 2019 was above that average.
 - The Federal Reserve figure covers commercial banks and is adjusted for the season. It is mostly the largest banks:

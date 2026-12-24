@@ -69,7 +69,7 @@ def _lead(on_year: list[int], on_before: list[int], behind: list[str], quarter: 
     many = "all three" if m == 3 else "two of three"
     past = {-1: "less than before the pandemic", 0: "about as much as before the pandemic",
             1: "more than before the pandemic", None: ""}[b]
-    first = split if y is None else {-1: "Less than", 0: "About as much as", 1: "More than"}[y] + f" a year ago on {who}"
+    first = split if y is None else {-1: "Less than", 0: "About as much as", 1: "More than"}[y] + f" they were a year ago on {who}"
     if b is None:
         rest = f", and {'the three' if behind else 'they'} disagree on how that compares with before the pandemic"
     elif y is None:

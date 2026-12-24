@@ -1,7 +1,7 @@
 # Are Americans falling behind on their credit cards?
 
 <!-- answer:start - written by `carddash refresh` and `carddash answer`, do not edit by hand -->
-**Less than a year ago on two of three measures, but more than before the pandemic on all three.**
+**Less than they were a year ago on two of three measures, but more than before the pandemic on all three.**
 
 - Card balances 30 or more days late at US banks: 2.83% in 2026 Q3, down from 2.98% a year earlier; 2.39% on average in 2015-2019 (Federal Reserve).
 - Card balances that became 90 or more days late over the past year: 6.87% in 2026 Q3, down from 7.05% a year earlier; 4.36% on average in 2015-2019 (New York Fed, credit reports).

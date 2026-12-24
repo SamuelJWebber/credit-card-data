@@ -37,7 +37,7 @@ def _facts(readings) -> pd.DataFrame:
 def test_the_answer_uses_the_newest_quarter_the_year_before_and_the_2015_2019_mean():
     a = answer(_facts([(2.39, 2.98, 2.83), (4.36, 7.05, 6.87), (7.82, 12.41, 12.90)]), TODAY)
     assert a["question"] == QUESTION and a["loaded"] == "2026-12-02"
-    assert a["lead"] == ("Less than a year ago on two of three measures, but more than before the pandemic on all "
+    assert a["lead"] == ("Less than they were a year ago on two of three measures, but more than before the pandemic on all "
                          "three.")
     assert a["lines"][0]["text"] == ("2.83% in 2026 Q3, down from 2.98% a year earlier; 2.39% on average in 2015-2019 "
                                      "(Federal Reserve)")
@@ -46,9 +46,9 @@ def test_the_answer_uses_the_newest_quarter_the_year_before_and_the_2015_2019_me
 
 
 @pytest.mark.parametrize(("readings", "lead"), [
-    ([(2, 3, 4)] * 3, "More than a year ago on all three measures, and more than before the pandemic on all three."),
-    ([(5, 3, 4)] * 3, "More than a year ago on all three measures, but less than before the pandemic on all three."),
-    ([(5, 4, 4.001)] * 3, "About as much as a year ago on all three measures, and less than before the pandemic on all three."),
+    ([(2, 3, 4)] * 3, "More than they were a year ago on all three measures, and more than before the pandemic on all three."),
+    ([(5, 3, 4)] * 3, "More than they were a year ago on all three measures, but less than before the pandemic on all three."),
+    ([(5, 4, 4.001)] * 3, "About as much as they were a year ago on all three measures, and less than before the pandemic on all three."),
     ([(2, 3, 4), (4, 4, 4), (9, 5, 4)],
      "The three measures disagree on the past year, and they disagree on how that compares with before the pandemic."),
 ])
@@ -81,9 +81,9 @@ LATE = " There is no 2026 Q3 reading yet for balances 30 or more days late at US
 
 
 @pytest.mark.parametrize(("others", "lead"), [
-    ((UP, UP), "More than a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
-    ((DOWN, DOWN), "Less than a year ago on both measures with a 2026 Q3 reading, but more than before the pandemic on all three."),
-    ((SAME, SAME), "About as much as a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
+    ((UP, UP), "More than they were a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
+    ((DOWN, DOWN), "Less than they were a year ago on both measures with a 2026 Q3 reading, but more than before the pandemic on all three."),
+    ((SAME, SAME), "About as much as they were a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
     ((UP, DOWN), "The two measures with a 2026 Q3 reading disagree on the past year; all three are more than before the pandemic."),
     ((UP, SAME), "The two measures with a 2026 Q3 reading disagree on the past year; all three are more than before the pandemic."),
 ])
@@ -96,13 +96,13 @@ def test_a_measure_one_quarter_behind_is_named_and_not_counted_on_the_year(other
 
 def test_two_measures_one_quarter_behind_leave_one_to_count():
     a = answer(_behind([DOWN, UP, UP], {1: 1, 2: 1}), TODAY)
-    assert a["lead"] == ("Less than a year ago on the one measure with a 2026 Q3 reading, but more than before the "
+    assert a["lead"] == ("Less than they were a year ago on the one measure with a 2026 Q3 reading, but more than before the "
                          f"pandemic on all three. There is no 2026 Q3 reading yet for {SHORT[1]} or for {SHORT[2]}.")
 
 
 def test_a_lagging_measure_and_a_split_on_the_pandemic():
     a = answer(_behind([(2, 3, 4), (4, 3, 4), (9, 3, 4)], {0: 1}), TODAY)
-    assert a["lead"] == ("More than a year ago on both measures with a 2026 Q3 reading, and the three disagree on how "
+    assert a["lead"] == ("More than they were a year ago on both measures with a 2026 Q3 reading, and the three disagree on how "
                          "that compares with before the pandemic." + LATE)
 
 
@@ -114,7 +114,7 @@ def test_the_lead_is_true_for_every_mix_of_directions_and_lags():
             for pasts in itertools.product((-1, 0, 1), repeat=3):
                 counted = [y for i, y in enumerate(years) if i not in lags]
                 lead = _lead(counted, list(pasts), [SHORT[i] for i in lags], "2026 Q3")
-                said = re.match(r"(Less than|About as much as|More than) a year ago on (all three|two of three|both|the one)", lead)
+                said = re.match(r"(Less than|About as much as|More than) they were a year ago on (all three|two of three|both|the one)", lead)
                 if said:
                     n = {"all three": 3, "two of three": 2, "both": 2, "the one": 1}[said[2]]
                     assert counted.count(words[said[1].lower()]) == n, lead

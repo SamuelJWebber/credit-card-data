@@ -67,6 +67,14 @@ def test_a_three_way_split_on_the_past_year_reads_as_a_sentence(befores, lead):
     assert answer(_facts(readings), TODAY)["lead"] == "The three measures disagree on the past year; " + lead
 
 
+@pytest.mark.parametrize(("year_ago", "first"), [(5, "Less than"), (4, "About as much as"), (3, "More than")])
+def test_a_split_on_the_pandemic_names_the_measures_not_they(year_ago, first):
+    """After "Less than they were", a second "they" would be the Americans."""
+    lead = answer(_facts([(b, year_ago, 4) for b in (2, 4, 9)]), TODAY)["lead"]
+    assert lead == (f"{first} they were a year ago on all three measures, and the three disagree on how that compares "
+                    "with before the pandemic.")
+
+
 def _behind(readings, quarters: dict[int, int]) -> pd.DataFrame:
     """_facts with measure i's 2015-and-later history moved back `quarters[i]` quarters."""
     facts = _facts(readings)

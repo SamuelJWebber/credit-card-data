@@ -1,23 +1,20 @@
 {
-  "generated_at": "2026-12-24T02:25:49Z",
+  "generated_at": "2026-12-24T06:09:02Z",
   "run": {
-    "id": 51490693340,
+    "id": 51523257675,
     "attempt": 1,
-    "event": "schedule"
+    "event": "push"
   },
   "sources": {
     "bea": {
       "source": "bea",
       "status": "ok",
-      "messages": [
-        "40 revised value(s) since last load",
-        "10 new row(s)"
-      ],
+      "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 8150,
       "n_series": 10,
-      "n_revisions": 40,
+      "n_revisions": 0,
       "status_since": "2026-11-29T22:58:21Z"
     },
     "census": {
@@ -25,7 +22,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-10-31",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 5016,
       "n_series": 12,
       "n_revisions": 0,
@@ -36,7 +33,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 6310,
       "n_series": 26,
       "n_revisions": 0,
@@ -47,7 +44,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 11920,
       "n_series": 80,
       "n_revisions": 0,
@@ -60,7 +57,7 @@
         "issuer crosswalk: all 35 charter names match the FDIC institution records"
       ],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 29128,
       "n_series": 216,
       "n_revisions": 0,
@@ -69,15 +66,12 @@
     "fred": {
       "source": "fred",
       "status": "ok",
-      "messages": [
-        "5 revised value(s) since last load",
-        "1 new row(s)"
-      ],
+      "messages": [],
       "last_period_end": "2026-12-16",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 22361,
       "n_series": 40,
-      "n_revisions": 5,
+      "n_revisions": 0,
       "status_since": "2026-11-09T22:55:23Z"
     },
     "issuer_8k": {
@@ -85,7 +79,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 1480,
       "n_series": 34,
       "n_revisions": 0,
@@ -96,7 +90,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 1032,
       "n_series": 24,
       "n_revisions": 0,
@@ -107,7 +101,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 6812,
       "n_series": 68,
       "n_revisions": 0,
@@ -118,7 +112,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-10-31",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 2058,
       "n_series": 52,
       "n_revisions": 0,
@@ -129,7 +123,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 5832,
       "n_series": 36,
       "n_revisions": 0,
@@ -140,7 +134,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2025-12-31",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 2420,
       "n_series": 106,
       "n_revisions": 0,
@@ -151,7 +145,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-06-30",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 2855,
       "n_series": 51,
       "n_revisions": 0,
@@ -164,7 +158,7 @@
         "issuer crosswalk: all 28 top-25 institution names in the 2025-12-31 TCCP file match issuers.csv or the NCUA credit unions the ncua source tracks (24 bank names, 4 credit union names)"
       ],
       "last_period_end": "2025-12-31",
-      "pulled_at": "2026-12-24T02:25:49Z",
+      "pulled_at": "2026-12-24T06:09:02Z",
       "rows": 82,
       "n_series": 15,
       "n_revisions": 0,

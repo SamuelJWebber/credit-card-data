@@ -33,6 +33,11 @@ MEASURES = [
      "New York Fed, credit reports", "dq_by_loan_type"),
 ]
 
+# How the lead names each of MEASURES, in the same order, when it has no reading for the newest quarter yet.
+SHORT = ("balances 30 or more days late at US banks", "balances that became 90 or more days late",
+         "all balances 90 or more days late")
+SHARE = "Each figure is a share of the dollars owed on cards, not of cardholders."
+
 START = "<!-- answer:start - written by `carddash refresh` and `carddash answer`, do not edit by hand -->"
 END = "<!-- answer:end -->"
 
@@ -43,18 +48,43 @@ def _sign(a: float, b: float) -> int:
     return (a > b) - (a < b)
 
 
-def _vote(signs: list[int], words: dict[int, str], split: str) -> tuple[int | None, str]:
-    """The direction most measures moved in, and how many did."""
+def _vote(signs: list[int]) -> tuple[int | None, int]:
+    """The direction most measures moved in and how many did; None when no two of several agree."""
     top = max(set(signs), key=signs.count)
     n = signs.count(top)
-    if n == 1:
-        return None, split
-    return top, f"{words[top]} on {'all three' if n == 3 else 'two of three'}"
+    return (None if n == 1 and len(signs) > 1 else top), n
+
+
+def _lead(on_year: list[int], on_before: list[int], behind: list[str], quarter: str) -> str:
+    """The answer in words. `on_year` holds only the measures that have a reading for the newest quarter; `behind`
+    names the others, which count against 2015-2019 (their own newest reading does) but not against a year ago."""
+    y, n = _vote(on_year)
+    b, m = _vote(on_before)
+    if behind:
+        who = f"both measures with a {quarter} reading" if len(on_year) == 2 else f"the one measure with a {quarter} reading"
+        split = f"The two measures with a {quarter} reading disagree on the past year"
+    else:
+        who = "all three measures" if n == 3 else "two of three measures"
+        split = "The three measures disagree on the past year"
+    many = "all three" if m == 3 else "two of three"
+    past = {-1: "less than before the pandemic", 0: "about as much as before the pandemic",
+            1: "more than before the pandemic", None: ""}[b]
+    first = split if y is None else {-1: "Less than", 0: "About as much as", 1: "More than"}[y] + f" a year ago on {who}"
+    if b is None:
+        rest = f", and {'the three' if behind else 'they'} disagree on how that compares with before the pandemic"
+    elif y is None:
+        rest = f"; {many} are {past}"
+    else:
+        rest = f"{', but' if y and b and y != b else ', and'} {past} on {many}"
+    late = f" There is no {quarter} reading yet for {' or for '.join(behind)}." if behind else ""
+    return f"{first}{rest}.{late}"
 
 
 def answer(facts: pd.DataFrame, today: dt.date) -> dict:
-    """{'question', 'lead', 'lines': [{'label', 'text', 'chart'}], 'loaded'}; no lines when a reading is missing."""
-    lines, on_year, on_before, loaded = [], [], [], []
+    """{'question', 'lead', 'lines': [{'label', 'text', 'chart'}], 'share', 'loaded'}; no lines when a reading is
+    missing, when one measure is more than a quarter behind another, or when one ended over nine months ago."""
+    none = {"question": QUESTION, "lead": NO_ANSWER, "lines": [], "share": "", "loaded": None}
+    lines, quarters, on_year, on_before, loaded = [], [], [], [], []
     for (metric, entity, source), label, publisher, chart in MEASURES:
         s = facts[(facts["metric"] == metric) & (facts["entity"] == entity) & (facts["source"] == source)
                   & (facts["tier"] == "all") & (facts["period_type"] == "Q")
@@ -64,7 +94,8 @@ def answer(facts: pd.DataFrame, today: dt.date) -> dict:
         year_ago = values.get(shift_period(newest, "Q", -4)) if newest else None
         before = [v for d, v in values.items() if BEFORE[0] <= d <= BEFORE[1]]
         if year_ago is None or not before:
-            return {"question": QUESTION, "lead": NO_ANSWER, "lines": [], "loaded": None}
+            return none
+        quarters.append(newest)
         now, mean = values[newest], sum(before) / len(before)
         on_year.append(_sign(now, year_ago))
         on_before.append(_sign(now, mean))
@@ -73,13 +104,12 @@ def answer(facts: pd.DataFrame, today: dt.date) -> dict:
                       "text": f"{now:.2f}% in {newest.year} Q{newest.month // 3}, {moved} {year_ago:.2f}% a year "
                               f"earlier; {mean:.2f}% on average in {BEFORE[0].year}-{BEFORE[1].year} ({publisher})"})
         loaded.append(str(s["pulled_at"].iloc[-1])[:10])
-    y, on_the_year = _vote(on_year, {-1: "Less than a year ago", 0: "About as much as a year ago", 1: "More than a year ago"},
-                           "The three measures disagree on the past year")
-    b, on_the_past = _vote(on_before, {-1: "less than before the pandemic", 0: "about as much as before the pandemic",
-                                       1: "more than before the pandemic"},
-                           "they disagree on how that compares with before the pandemic")
-    joint = ", but " if y and b and y != b else ", and "
-    return {"question": QUESTION, "lead": f"{on_the_year}{' measures' if y is not None else ''}{joint}{on_the_past}.", "lines": lines, "loaded": max(loaded)}
+    latest, oldest = max(quarters), min(quarters)
+    if oldest < shift_period(latest, "Q", -1) or today > shift_period(oldest, "Q", 3):
+        return none
+    lead = _lead([s for s, q in zip(on_year, quarters) if q == latest], on_before,
+                 [name for name, q in zip(SHORT, quarters) if q != latest], f"{latest.year} Q{latest.month // 3}")
+    return {"question": QUESTION, "lead": lead, "lines": lines, "share": SHARE, "loaded": max(loaded)}
 
 
 def readme_block(a: dict) -> str:
@@ -87,7 +117,7 @@ def readme_block(a: dict) -> str:
     out = [START, f"**{a['lead']}**", ""]
     out += [f"- {x['label']}: {x['text']}." for x in a["lines"]]
     if a["lines"]:
-        out += ["", f"Newest of these readings loaded {a['loaded']}."]
+        out += ["", a["share"], "", f"Newest of these readings loaded {a['loaded']}."]
     return "\n".join(out + [END])
 
 

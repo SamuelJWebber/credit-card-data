@@ -27,6 +27,18 @@ def test_the_commit_step_scans_for_secrets_before_it_adds_anything():
     assert add_line == "git add data docs README.md checks/restatement_ack.yaml"
 
 
+def test_the_readme_check_waits_for_the_refresh_that_rewrites_it():
+    """Before the refresh, a hand edit inside the answer block would stop the job every night, repair included."""
+    check = "tests/test_answer.py::test_the_readme_says_what_the_published_data_says"
+    path, name = check.split("::")
+    assert f"def {name}(" in (REPO / path).read_text(encoding="utf-8")  # --deselect ignores a name that is gone
+    steps, names = _steps(), list(_steps())
+    assert steps["Tests"]["run"].split("#")[0].strip() == f"uv run pytest --deselect {check}"  # and nothing else
+    assert steps["The README says what the data says"]["run"] == f"uv run pytest {check}"
+    assert (names.index("Refresh data and render") < names.index("Commit data and site")
+            < names.index("The README says what the data says") < names.index("Open or update the failure issue"))
+
+
 def _doc() -> dict:
     return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
 

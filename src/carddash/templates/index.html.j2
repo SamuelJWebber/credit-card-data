@@ -100,6 +100,7 @@ h2 { font-size: 19px; margin: 36px 0 4px; }
 .answer h2 { font-size: 19px; margin: 0 0 4px; }
 .answer .lead { font-size: 17px; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
 .answer ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink2); }
+.answer .more { font-size: 13px; color: var(--ink2); margin: 8px 0 0; }
 .answer li { margin: 3px 0; }
 .answer a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .lede { color: var(--ink2); margin: 0 0 14px; }
@@ -203,7 +204,8 @@ figure.card:target, #browse-detail:target { outline: 2px solid var(--series-1); 
     <p class="lead">{{ answer.lead }}</p>
     {% if answer.lines %}<ul>
     {% for x in answer.lines %}  <li><a href="#{{ x.chart }}" title="Go to the chart">{{ x.label }}</a>: {{ x.text }}.</li>
-    {% endfor %}</ul>{% endif %}
+    {% endfor %}</ul>
+    <p class="more">{{ answer.share }} <a href="{{ repo_url }}#what-the-answer-does-not-show">What this does not show, and how the three were chosen</a></p>{% endif %}
   </section>
   <p>{{ tagline }}</p>
   <p class="stamp">Generated {{ generated_at }} · {{ n_series }} series · {{ n_facts }} observations · <a href="{{ repo_url }}">code and data</a> ·

@@ -48,7 +48,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Tests
-        run: uv run pytest
+        run: uv run pytest --deselect tests/test_answer.py::test_the_readme_says_what_the_published_data_says  # checked after the refresh, which rewrites it
 
       - name: Fail on purpose
         if: github.event_name == 'workflow_dispatch' && inputs.fail_on_purpose
@@ -106,6 +106,9 @@ jobs:
 
       - name: Fail the job if any source is red
         run: uv run carddash health --fail-on-red
+
+      - name: The README says what the data says
+        run: uv run pytest tests/test_answer.py::test_the_readme_says_what_the_published_data_says
 
       # Saying it out loud (REVIEW.md R1-3). From 2026-10-08 to 2026-11-09 every scheduled run failed, 33 in a row,
       # bea and census sat amber, and nothing said so: amber shows as success in this UI and nobody reads the page

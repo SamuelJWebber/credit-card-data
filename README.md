@@ -7,6 +7,8 @@
 - Card balances that became 90 or more days late over the past year: 6.87% in 2026 Q3, down from 7.05% a year earlier; 4.36% on average in 2015-2019 (New York Fed, credit reports).
 - All card balances 90 or more days late, including old written-off debt still on credit reports: 12.90% in 2026 Q3, up from 12.41% a year earlier; 7.82% on average in 2015-2019 (New York Fed, credit reports).
 
+Each figure is a share of the dollars owed on cards, not of cardholders.
+
 Newest of these readings loaded 2026-12-02.
 <!-- answer:end -->
 
@@ -34,7 +36,7 @@ sources, rebuilt every night. The answer above is rewritten by the same job.
   has the flow into 30+ days late, lateness at the largest banks and by age, and what banks write off.
 - "Before the pandemic" is the average of the 20 quarters from 2015 to 2019, the same benchmark the page's charts use.
   Card lateness was already rising in those years, so the end of 2019 was above that average.
-- The Federal Reserve figure covers commercial banks and is adjusted for the season. It is mostly the largest banks:
+- The Federal Reserve figure covers commercial banks and is adjusted for the season; the two New York Fed measures are not. It is mostly the largest banks:
   the chart shows that banks outside the top 100 have a much higher rate.
 - The third measure keeps balances that lenders have already written off, because they stay on credit reports for years.
 - Only the second measure has been checked by hand against the publisher's release (2025 Q2 and 2026 Q2, in

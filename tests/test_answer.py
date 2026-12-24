@@ -4,12 +4,15 @@ what the published data says."""
 from __future__ import annotations
 
 import datetime as dt
+import itertools
 import re
 
 import pandas as pd
 import pytest
 
-from carddash.answer import BEFORE, END, MEASURES, NO_ANSWER, QUESTION, START, answer, readme_block, write_readme
+from carddash.answer import (
+    BEFORE, END, MEASURES, NO_ANSWER, QUESTION, SHARE, SHORT, START, _lead, answer, readme_block, write_readme,
+)
 from carddash.loader import read_facts, write_facts
 from carddash.notices import NOTICES
 from carddash.paths import Paths
@@ -53,6 +56,91 @@ def test_the_words_follow_the_figures(readings, lead):
     assert answer(_facts(readings), TODAY)["lead"] == lead
 
 
+@pytest.mark.parametrize(("befores", "lead"), [
+    ((2, 2, 2), "all three are more than before the pandemic."),
+    ((9, 9, 9), "all three are less than before the pandemic."),
+    ((4, 4, 4), "all three are about as much as before the pandemic."),
+    ((2, 2, 9), "two of three are more than before the pandemic."),
+])
+def test_a_three_way_split_on_the_past_year_reads_as_a_sentence(befores, lead):
+    readings = [(b, year_ago, 4) for b, year_ago in zip(befores, (3, 4, 5))]
+    assert answer(_facts(readings), TODAY)["lead"] == "The three measures disagree on the past year; " + lead
+
+
+def _behind(readings, quarters: dict[int, int]) -> pd.DataFrame:
+    """_facts with measure i's 2015-and-later history moved back `quarters[i]` quarters."""
+    facts = _facts(readings)
+    for i, n in quarters.items():
+        late = (facts["metric"] == MEASURES[i][0][0]) & (facts["period_end"] >= "2025-01-01")
+        facts.loc[late, "period_end"] = facts.loc[late, "period_end"] - pd.offsets.QuarterEnd(n)
+    return facts
+
+
+UP, DOWN, SAME = (2, 3, 4), (2, 5, 4), (2, 4, 4)  # all three above their 2015-2019 average
+LATE = " There is no 2026 Q3 reading yet for balances 30 or more days late at US banks."
+
+
+@pytest.mark.parametrize(("others", "lead"), [
+    ((UP, UP), "More than a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
+    ((DOWN, DOWN), "Less than a year ago on both measures with a 2026 Q3 reading, but more than before the pandemic on all three."),
+    ((SAME, SAME), "About as much as a year ago on both measures with a 2026 Q3 reading, and more than before the pandemic on all three."),
+    ((UP, DOWN), "The two measures with a 2026 Q3 reading disagree on the past year; all three are more than before the pandemic."),
+    ((UP, SAME), "The two measures with a 2026 Q3 reading disagree on the past year; all three are more than before the pandemic."),
+])
+@pytest.mark.parametrize("lagging", [UP, DOWN, SAME])
+def test_a_measure_one_quarter_behind_is_named_and_not_counted_on_the_year(others, lead, lagging):
+    a = answer(_behind([lagging, *others], {0: 1}), TODAY)
+    assert a["lead"] == lead + LATE  # whichever way the lagging one moved
+    assert "% in 2026 Q2, " in a["lines"][0]["text"] and "% in 2026 Q3, " in a["lines"][1]["text"]
+
+
+def test_two_measures_one_quarter_behind_leave_one_to_count():
+    a = answer(_behind([DOWN, UP, UP], {1: 1, 2: 1}), TODAY)
+    assert a["lead"] == ("Less than a year ago on the one measure with a 2026 Q3 reading, but more than before the "
+                         f"pandemic on all three. There is no 2026 Q3 reading yet for {SHORT[1]} or for {SHORT[2]}.")
+
+
+def test_a_lagging_measure_and_a_split_on_the_pandemic():
+    a = answer(_behind([(2, 3, 4), (4, 3, 4), (9, 3, 4)], {0: 1}), TODAY)
+    assert a["lead"] == ("More than a year ago on both measures with a 2026 Q3 reading, and the three disagree on how "
+                         "that compares with before the pandemic." + LATE)
+
+
+def test_the_lead_is_true_for_every_mix_of_directions_and_lags():
+    """Each claim in the lead is read back and checked against the signs it was made from."""
+    words = {"less than": -1, "about as much as": 0, "more than": 1}
+    for years in itertools.product((-1, 0, 1), repeat=3):
+        for lags in ((), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2)):
+            for pasts in itertools.product((-1, 0, 1), repeat=3):
+                counted = [y for i, y in enumerate(years) if i not in lags]
+                lead = _lead(counted, list(pasts), [SHORT[i] for i in lags], "2026 Q3")
+                said = re.match(r"(Less than|About as much as|More than) a year ago on (all three|two of three|both|the one)", lead)
+                if said:
+                    n = {"all three": 3, "two of three": 2, "both": 2, "the one": 1}[said[2]]
+                    assert counted.count(words[said[1].lower()]) == n, lead
+                    assert said[2] != "both" or len(counted) == 2, lead
+                else:
+                    assert "disagree on the past year" in lead and len(set(counted)) == len(counted) > 1, lead
+                past = re.search(r"(less than|about as much as|more than) before the pandemic", lead)
+                if past:
+                    n = 3 if re.search(r"pandemic on all three\.|; all three are", lead) else 2
+                    assert pasts.count(words[past[1]]) == n, lead
+                else:
+                    assert "disagree on how" in lead and len(set(pasts)) == 3, lead
+                named = lead.partition("There is no 2026 Q3 reading yet for ")[2]
+                assert [i for i, name in enumerate(SHORT) if name in named] == sorted(lags), lead
+
+
+def test_a_series_that_lags_too_far_or_has_stopped_gives_no_answer():
+    assert answer(_behind([UP] * 3, {0: 2}), TODAY)["lead"] == NO_ANSWER  # two quarters behind the others
+    facts = _facts([UP] * 3)
+    assert answer(facts, dt.date(2027, 6, 30))["lead"] != NO_ANSWER  # nine months after the quarter ended
+    assert answer(facts, dt.date(2027, 7, 1))["lead"] == NO_ANSWER
+    late = _behind([UP] * 3, {0: 1})  # the nine months run from the oldest of the three
+    assert answer(late, dt.date(2027, 3, 31))["lead"] != NO_ANSWER
+    assert answer(late, dt.date(2027, 4, 1)) == {"question": QUESTION, "lead": NO_ANSWER, "lines": [], "share": "", "loaded": None}
+
+
 def test_a_missing_reading_gives_no_answer_rather_than_a_partial_one():
     facts = _facts([(2, 3, 4)] * 3)
     for gone in (facts["metric"] == "card_dq_rate_sa", facts["period_end"] == "2025-09-30"):
@@ -84,6 +172,8 @@ def test_render_puts_the_same_answer_on_the_page_and_in_the_readme_beside_docs(t
     readme = tmp_paths.readme.read_text(encoding="utf-8")
     assert readme == f"# before\n\n{readme_block(a)}\n\nafter\n"
     top = html.split("<header>")[1].split("</section>")[0]
+    assert SHARE in top and SHARE in readme
+    assert ('#what-the-answer-does-not-show">What this does not show, and how the three were chosen</a>') in top
     assert QUESTION in top and a["lead"] in top and all(x["text"] in top for x in a["lines"])
 
 

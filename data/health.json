@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T04:14:12Z",
+  "generated_at": "2026-12-30T02:38:12Z",
   "run": {
-    "id": 52446617276,
+    "id": 52663848126,
     "attempt": 1,
     "event": "schedule"
   },
@@ -11,7 +11,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 8150,
       "n_series": 10,
       "n_revisions": 0,
@@ -22,7 +22,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-10-31",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 5016,
       "n_series": 12,
       "n_revisions": 0,
@@ -33,7 +33,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 6310,
       "n_series": 26,
       "n_revisions": 0,
@@ -44,7 +44,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 11920,
       "n_series": 80,
       "n_revisions": 0,
@@ -57,7 +57,7 @@
         "issuer crosswalk: all 35 charter names match the FDIC institution records"
       ],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 29128,
       "n_series": 216,
       "n_revisions": 0,
@@ -66,15 +66,12 @@
     "fred": {
       "source": "fred",
       "status": "ok",
-      "messages": [
-        "14 revised value(s) since last load",
-        "1 new row(s)"
-      ],
+      "messages": [],
       "last_period_end": "2026-12-19",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 22364,
       "n_series": 40,
-      "n_revisions": 14,
+      "n_revisions": 0,
       "status_since": "2026-11-09T22:55:23Z"
     },
     "issuer_8k": {
@@ -82,7 +79,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 1480,
       "n_series": 34,
       "n_revisions": 0,
@@ -93,7 +90,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 1032,
       "n_series": 24,
       "n_revisions": 0,
@@ -104,7 +101,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-09-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 6812,
       "n_series": 68,
       "n_revisions": 0,
@@ -115,7 +112,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-10-31",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 2058,
       "n_series": 52,
       "n_revisions": 0,
@@ -126,7 +123,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-11-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 5832,
       "n_series": 36,
       "n_revisions": 0,
@@ -137,7 +134,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2025-12-31",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 2420,
       "n_series": 106,
       "n_revisions": 0,
@@ -148,7 +145,7 @@
       "status": "ok",
       "messages": [],
       "last_period_end": "2026-06-30",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 2855,
       "n_series": 51,
       "n_revisions": 0,
@@ -156,16 +153,17 @@
     },
     "tccp": {
       "source": "tccp",
-      "status": "ok",
+      "status": "failed",
       "messages": [
+        "fetch error: ValueError: cfpb_tccp-data_2026-06-30.xlsx: required headers missing: ['secured card', 'targeted credit tiers', 'purchase apr vary by credit tier', 'purchase apr poor', 'purchase apr good', 'purchase apr great', 'purchase apr min', 'purchase apr median', 'purchase apr max']. Found: ['additional fees', 'amount (dollars) - over credit limit', 'amount (dollars) - transaction fee', 'amount (percent) - transaction fee', 'annual fee', 'apr - 2nd tier', 'apr - 3rd tier', 'apr - 4th tier', 'availability of credit card plan', 'balance computation method', 'balance computation method details', 'balance range (from)', 'balance range (from) - 2nd tier', 'balance range (from) - 3rd tier', 'balance range (from) - 4th tier', 'balance range (to)', 'balance range (to) - 2nd tier', 'balance range (to) - 3rd tier', 'balance range (to) - 4th tier', 'balance transfer apr', 'balance transfer fee ($)', 'balance transfer fee (%)', 'balance transfer fee calculation', 'balance transfer fee types', 'balance transfer fees?', 'balance transfer offered?', 'cash advance apr', 'cash advance apr offered?', 'cash advance fee calculation', 'cash advance fee for each transaction', 'cash advance fee types', 'cash advance fees?', 'fee explanation', 'fee varies?', 'foreign transaction fee ($)', 'foreign transaction fee (%)', 'foreign transaction fees types', 'foreign transaction fees?', 'grace period', 'grace period offered?', 'index', 'institution name', 'introductory apr', 'introductory apr offered?', 'issued by top 25 institution', 'late fee policy details', 'late fee six month billing cycle', 'late fee types', 'late fees?', 'maximum', 'minimum', 'minimum balance transfer fee amount', 'minimum cash advance fee amount', 'minimum finance charge (dollars)', 'minimum finance charge?', 'minimum foreign transaction fee amount', 'minimum purchase transaction fee amount', 'monthly fee', 'other fee amount', 'other fee explanation', 'other fee name', 'other fees', 'other periodic fee amount', 'other periodic fee frequency', 'other periodic fee name', 'over limit fee types', 'over limit fees?', 'overlimit fee detail', 'periodic fee type', 'product name', 'purchase apr', 'purchase apr index', 'purchase apr offered?', 'purchase apr vary by balance', 'purchase transaction fee ($)', 'purchase transaction fee (%)', 'purchase transaction fee calculation', 'purchase transaction fee type', 'purchase transaction fees', 'report date', 'state', 'state (multiple)', 'variable rate index', 'weekly fee']",
         "issuer crosswalk: all 28 top-25 institution names in the 2025-12-31 TCCP file match issuers.csv or the NCUA credit unions the ncua source tracks (24 bank names, 4 credit union names)"
       ],
       "last_period_end": "2025-12-31",
-      "pulled_at": "2026-12-29T04:14:12Z",
+      "pulled_at": "2026-12-30T02:38:12Z",
       "rows": 82,
       "n_series": 15,
       "n_revisions": 0,
-      "status_since": "2026-11-09T22:55:23Z"
+      "status_since": "2026-12-30T02:38:12Z"
     }
   }
 }
